@@ -559,6 +559,92 @@ footer .credit { margin-top: 26px; }
   .ghead { margin-top: 28px; }
   .chip { padding: 8px 16px; }
 }
+
+/* gestão administrativa */
+.ga h3 { margin-bottom: 14px; }
+.ganav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.ganavb { font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; padding: 10px 16px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.ganavb[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.gabody { display: grid; gap: 16px; }
+.gah4 { font-family: var(--serif); font-size: 1.25rem; margin: 18px 0 4px; }
+.gatiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 8px 0 12px; }
+.gatile { font: inherit; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 8px; padding: 16px 18px; color: var(--ink); display: grid; gap: 4px; }
+.gatile b { font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.gatile span { font-size: 0.8rem; color: var(--muted); }
+.gatile.warn { border-left-color: #B3261E; }
+.gatile.warn b { color: #B3261E; }
+.gatable { display: grid; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.gatr { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 14px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.85rem; overflow-wrap: anywhere; }
+.gatr:first-child { border-top: 0; }
+.gath { background: var(--navy); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.galist { display: grid; gap: 10px; }
+.garow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px 6px 4px; }
+.garmain { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 12px; cursor: pointer; }
+.garmain strong { font-size: 0.85rem; color: var(--gold); letter-spacing: 0.04em; }
+.garmain .gasub { font-weight: 600; overflow-wrap: anywhere; }
+.gam { font-size: 0.8rem; color: var(--muted); }
+.gachips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gachip { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--ink); }
+.gachip.st-aberto, .gachip.pe-aprovado { background: #DDF3E4; color: #14532D; }
+.gachip.st-pausado, .gachip.pr-pendente, .gachip.pe-analise { background: #FFF1C9; color: #6B4A00; }
+.gachip.st-concluido, .gachip.pe-revisado { background: #DCE8FB; color: #14376B; }
+.gachip.st-arquivado, .gachip.pe-rascunho { background: #E7E5E0; color: #3D3A33; }
+.gachip.pr-urgente, .gachip.venc, .gachip.pe-devolvido { background: #FBDADA; color: #7A1410; }
+.gachip.pr-prioritario, .gachip.novo { background: var(--gold-fill); color: var(--on-gold); }
+.gatop { display: flex; flex-wrap: wrap; gap: 10px; }
+.gabody > .btn, .gafilt > .btn { justify-self: start; }
+.gafgrid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+.gahead { gap: 6px; }
+.gafilt { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.gafgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 14px; }
+.gabox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.gaform { display: grid; gap: 14px; }
+.gachk { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; }
+.gachk input { width: auto; margin-top: 3px; }
+.gahead { display: grid; gap: 8px; margin-top: 8px; }
+.gatitle { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; }
+.gainfo { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; margin: 4px 0; }
+.gainfo dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.gainfo dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.gadesc { white-space: pre-wrap; background: var(--surface); border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 6px; }
+.gaacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gapeca { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; }
+.gapt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.gapre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.88rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; max-height: 420px; overflow: auto; margin: 0; }
+.gaver { display: grid; gap: 6px; margin-top: 10px; }
+.gatl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 3px solid var(--gold-fill); display: grid; gap: 14px; }
+.gatli { display: grid; gap: 3px; position: relative; }
+.gatli::before { content: ""; position: absolute; left: -22px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+.gatlh { font-size: 0.8rem; color: var(--muted); }
+.gatlh b { color: var(--ink); }
+.gatlt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.gatli.mv-nota .gatlt { background: var(--gold-soft); padding: 8px 12px; border-radius: 6px; }
+.ganotif { background: var(--gold-soft); border: 1px solid var(--gold-fill); border-radius: 8px; padding: 12px 16px; font-weight: 600; }
+.gacalh { display: flex; align-items: center; justify-content: center; gap: 18px; text-transform: capitalize; }
+.gacal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.gacd { font: inherit; text-align: left; min-height: 84px; padding: 6px; display: grid; align-content: start; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; overflow: hidden; }
+.gacd.vazio { background: transparent; border-color: transparent; cursor: default; }
+.gacd.gacw { min-height: 0; text-align: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; border: 0; cursor: default; color: var(--muted); }
+.gacd.hoje { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.gacd.sel { background: var(--gold-soft); }
+.gacd b { font-size: 0.8rem; }
+.gaev { font-size: 0.62rem; line-height: 1.25; padding: 2px 5px; border-radius: 4px; background: var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-reuniao { background: #DCE8FB; color: #14376B; }
+.ev-prazo { background: #FBDADA; color: #7A1410; }
+.ev-atividade { background: #DDF3E4; color: #14532D; }
+#gaPrint { display: none; }
+@media (max-width: 720px) {
+  .gacd { min-height: 56px; padding: 4px; }
+  .gaev { display: none; }
+  .gacd b { font-size: 0.75rem; }
+}
+@media print {
+  body.print-ga > *:not(#gaPrint) { display: none !important; }
+  body.print-ga #gaPrint { display: block !important; padding: 16px; color: #000; background: #fff; font-size: 11pt; }
+  #gaPrint h1 { font-size: 16pt; } #gaPrint h2 { font-size: 14pt; } #gaPrint h3 { font-size: 12pt; margin-top: 14px; }
+  #gaPrint .gatr { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); break-inside: avoid; }
+  #gaPrint .gapre { max-height: none; overflow: visible; border: 1px solid #999; }
+}
 </style>
 </head>
 <body>
@@ -864,6 +950,7 @@ footer .credit { margin-top: 26px; }
         <button type="button" role="tab" id="tabP" aria-selected="true" aria-controls="panP">Presidência</button>
         <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="panS">Secretaria</button>
         <button type="button" role="tab" id="tabO" aria-selected="false" aria-controls="panO">Ouvidoria</button>
+        <button type="button" role="tab" id="tabA" aria-selected="false" aria-controls="panA">Gestão</button>
         <button type="button" role="tab" id="tabG" aria-selected="false" aria-controls="panG">Gremistas</button>
         <button type="button" role="tab" id="tabF" aria-selected="false" aria-controls="panF">Fotos</button>
         <button type="button" role="tab" id="tabX" aria-selected="false" aria-controls="panX">Excluir</button>
@@ -998,6 +1085,10 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
             <pre class="paper" id="inView" hidden></pre>
           </div>
         </div>
+      </div>
+
+      <div class="split" id="panA" role="tabpanel" aria-labelledby="tabA" hidden>
+        <div class="box span2 ga" id="gaRoot"><p class="hint">Carregando…</p></div>
       </div>
 
       <div class="split" id="panG" role="tabpanel" aria-labelledby="tabG" hidden>
@@ -1136,6 +1227,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
   <div class="wrap credit"><p>Criado por <strong>Alexandre Jonas Monteiro Pimentel Santos</strong> e <strong>José Adelmo de Paula Magalhães</strong></p></div>
 </footer>
 
+<div id="gaPrint" aria-hidden="true"></div>
 <script type="application/json" id="state">{"edicao":{"numero":"050/2026","data":"2026-08-31"},"atos":[{"numero":"0050/2026","tipo":"Portaria","titulo":"Dispõe sobre a exoneração de membro da Diretoria e a designação de suplente para assumir, em caráter titular, o cargo de Diretor de Esportes do Grêmio Estudantil Revolucionar, Evoluir e Progredir – R.E.P.","data":"2026-08-31"},{"numero":"0047/2026","tipo":"Portaria","titulo":"Dispõe sobre o remanejamento de gremista entre cargos da Diretoria, o ingresso de estudante no Quadro de Gremistas e sua designação para ocupação de cargo da Diretoria.","data":"2026-08-25"},{"numero":"0044/2026","tipo":"Portaria","titulo":"Exoneração","data":"2026-08-25"}]}</script>
 
 <button type="button" class="totop" id="totop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
@@ -1537,12 +1629,13 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
   /* acesso dos setores: o servidor confere usuário e senha e define o que cada um pode fazer */
   var session = { token: '', papel: '', perms: [] };
   var NOME = { presidencia: 'Presidência', secretaria: 'Secretaria', ouvidoria: 'Ouvidoria' };
-  var tabs = [['tabP', 'panP'], ['tabS', 'panS'], ['tabO', 'panO'], ['tabG', 'panG'], ['tabF', 'panF'], ['tabX', 'panX'], ['tabK', 'panK']];
+  var tabs = [['tabP', 'panP'], ['tabS', 'panS'], ['tabO', 'panO'], ['tabA', 'panA'], ['tabG', 'panG'], ['tabF', 'panF'], ['tabX', 'panX'], ['tabK', 'panK']];
   function can(p) { return session.perms.indexOf(p) > -1; }
   function selectTab(id) {
     tabs.forEach(function (u) { $(u[0]).setAttribute('aria-selected', u[0] === id ? 'true' : 'false'); $(u[1]).hidden = u[1] !== tabs.filter(function (x) { return x[0] === id; })[0][1]; });
     if (id === 'tabS') loadPub();
     if (id === 'tabO') loadInbox();
+    if (id === 'tabA') loadGestao();
     if (id === 'tabG') loadGrem();
     if (id === 'tabF') loadFotos();
     if (id === 'tabX') loadAdmin();
@@ -1550,6 +1643,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
   function lock(msg) {
     session = { token: '', papel: '', perms: [] };
     try { sessionStorage.removeItem('rep_tok'); } catch (e) {}
+    if (typeof GA !== 'undefined') { GA.itens = []; GA.agenda = []; GA.det = null; GA.aud = []; GA.view = 'painel'; GA.act = ''; GA.ped = null; GA.msg = null; GA.novo = false; }
     $('dirLogin').hidden = false; $('dirTools').hidden = true;
     if (msg) { $('dirErr').textContent = msg; $('dirErr').hidden = false; }
   }
@@ -1559,7 +1653,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     $('dirLogin').hidden = true; $('dirTools').hidden = false; $('dirErr').hidden = true;
     Array.prototype.forEach.call($('dirHelp').querySelectorAll('[data-role]'), function (n) { n.hidden = n.getAttribute('data-role').split(' ').indexOf(s.papel) < 0; });
     $('dirWho').textContent = NOME[s.papel] || s.papel;
-    var vis = { tabP: s.papel === 'presidencia', tabS: can('docs.add'), tabO: can('ouv.list'), tabG: can('grem.manage'), tabF: can('fotos.add'), tabX: can('admin.delete'), tabK: can('senha.manage') };
+    var vis = { tabP: s.papel === 'presidencia', tabS: can('docs.add'), tabO: can('ouv.list'), tabA: can('proc.use'), tabG: can('grem.manage'), tabF: can('fotos.add'), tabX: can('admin.delete'), tabK: can('senha.manage') };
     tabs.forEach(function (t) { $(t[0]).hidden = !vis[t[0]]; });
     $('renovBox').hidden = s.papel !== 'presidencia';
     if (s.papel === 'presidencia') loadDominio();
@@ -1615,6 +1709,538 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     var r = await api({ action: 'me', token: tok });
     if (r && r.ok) open_({ token: tok, papel: r.papel, permissoes: r.permissoes }); else lock('');
   })();
+
+  /* ===== Gestão administrativa (processos internos) ===== */
+  var GA = { itens: [], agenda: [], view: 'painel', det: null, f: { q: '', sit: '', resp: '', dir: '', de: '', ate: '', marc: '' }, cal: null, calSel: '', aud: [], msg: null, novo: false, act: '', ped: null, ver: {} };
+  var GA_CAT = { nomeacao: 'Nomeação', exoneracao: 'Exoneração', nucleo: 'Criação de núcleo', evento: 'Planejamento de evento', projeto: 'Aprovação de projeto', solicitacao: 'Solicitação administrativa', material: 'Aquisição de materiais', prestacao: 'Prestação de contas', outro: 'Outro assunto' };
+  var GA_PRIOR = { normal: 'Normal', prioritario: 'Prioritário', urgente: 'Urgente', pendente: 'Pendente' };
+  var GA_ETAPA = { elaboracao: 'Em elaboração', analise: 'Em análise', revisao: 'Em revisão', aprovacao: 'Aguardando aprovação', aprovado: 'Aprovado', devolvido: 'Devolvido para correção' };
+  var GA_ST = { aberto: 'Aberto', pausado: 'Pausado', concluido: 'Concluído', arquivado: 'Arquivado' };
+  var GA_PE = { rascunho: 'Rascunho', analise: 'Em análise', revisado: 'Revisado', aprovado: 'Aprovado', devolvido: 'Devolvido' };
+  var GA_MOV = { abertura: 'Abertura', encaminhar: 'Encaminhamento', devolver: 'Devolução', ciencia: 'Ciência', despacho: 'Despacho', parecer: 'Parecer', nota: 'Anotação interna', prazo: 'Prazo', marcador: 'Marcador', pausa: 'Pausa', retomada: 'Retomada', status: 'Situação', relacao: 'Relação', aprovacao: 'Decisão', documento: 'Documento' };
+  var GA_UN = ['presidencia', 'secretaria', 'ouvidoria'];
+  var GA_MODELOS = {
+    portaria: ['Portaria', 'PORTARIA Nº ___/2026\n\nDispõe sobre [assunto].\n\nA Presidência do Grêmio Estudantil R.E.P., no uso de suas atribuições,\n\nRESOLVE:\n\nArt. 1º [determinação].\nArt. 2º Esta portaria entra em vigor na data de sua publicação.\n\nArapiraca/AL, [data].\n\n[Nome]\nPresidência'],
+    oficio: ['Ofício', 'OFÍCIO Nº ___/2026\n\nArapiraca/AL, [data].\n\nA(o) [destinatário]\n\nAssunto: [assunto]\n\nPrezados(as),\n\n[texto]\n\nAtenciosamente,\n\n[Nome]\n[Cargo]'],
+    requerimento: ['Requerimento', 'REQUERIMENTO\n\nSolicitante: [nome / turma]\nDiretoria: [diretoria]\n\nVenho requerer [pedido], pelos seguintes motivos:\n\n[justificativa]\n\nNestes termos, peço deferimento.\n\nArapiraca/AL, [data].\n\n[Nome]'],
+    memorando: ['Memorando', 'MEMORANDO Nº ___/2026\n\nDe: [origem]\nPara: [destino]\nData: [data]\nAssunto: [assunto]\n\n[texto]\n\n[Nome]'],
+    parecer: ['Parecer', 'PARECER\n\nProcesso: [número]\nAssunto: [assunto]\n\nRELATÓRIO\n[resumo do caso]\n\nANÁLISE\n[análise]\n\nCONCLUSÃO\n[favorável / desfavorável e motivos]\n\n[Nome]\n[Cargo]'],
+    ata: ['Ata de reunião', 'ATA DA REUNIÃO DO GRÊMIO ESTUDANTIL R.E.P.\n\nData: [data]   Hora: [hora]   Local: [local]\n\nPresentes: [nomes]\n\nPauta:\n1. [item]\n2. [item]\n\nDeliberações:\n[o que foi decidido]\n\nEncaminhamentos e responsáveis:\n[tarefa — responsável — prazo]\n\nNada mais havendo, encerrou-se a reunião.\n\n[Secretaria]'],
+    evento: ['Plano de evento', 'PLANO DE EVENTO\n\nNome do evento: [nome]\nData e local: [data / local]\nObjetivo: [objetivo]\nPúblico: [público]\nResponsáveis: [nomes]\nMateriais e custos: [lista]\nCronograma: [etapas e prazos]\nAutorização da direção da escola: [sim / pendente]'],
+    contas: ['Prestação de contas', 'PRESTAÇÃO DE CONTAS\n\nPeríodo: [de] a [até]\n\nEntradas:\n[descrição — valor]\n\nSaídas:\n[descrição — valor]\n\nSaldo: [valor]\n\nComprovantes anexados: [sim / não]\n\n[Tesouraria]']
+  };
+  function gaHoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function gaFd(s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '—'; }
+  function gaFdh(s) { return s ? gaFd(s) + ' ' + s.slice(11, 16) : '—'; }
+  function gaAberto(p) { return p.status === 'aberto' || p.status === 'pausado'; }
+  function gaVenc(p) { return !!p.prazoFim && p.prazoFim < gaHoje() && gaAberto(p); }
+  function gaNome(u) { return NOME[u] || u || '—'; }
+  function gaH(tag, cls, kids, attrs) {
+    var e = document.createElement(tag); if (cls) e.className = cls;
+    (kids == null ? [] : [].concat(kids)).forEach(function (k) { if (k == null || k === false) return; e.appendChild(typeof k === 'object' ? k : document.createTextNode(String(k))); });
+    if (attrs) Object.keys(attrs).forEach(function (a) { if (attrs[a] != null) e.setAttribute(a, attrs[a]); });
+    return e;
+  }
+  function gaBtn(t, cls, fn, title) { var b = gaH('button', 'btn ' + (cls || 'line'), t, { type: 'button' }); if (title) b.title = title; b.addEventListener('click', fn); return b; }
+  function gaField(label, input) { var id = 'ga' + Math.random().toString(36).slice(2, 8); input.id = id; return gaH('div', 'field', [gaH('label', null, label, { 'for': id }), input]); }
+  function gaIn(type, val, ph) { var i = document.createElement('input'); i.type = type; if (val) i.value = val; if (ph) i.placeholder = ph; if (type === 'text') i.maxLength = 200; return i; }
+  function gaTa(val, ph, rows) { var t = document.createElement('textarea'); t.rows = rows || 3; t.maxLength = 4000; if (val) t.value = val; if (ph) t.placeholder = ph; return t; }
+  function gaSel(opts, val) { var s = document.createElement('select'); opts.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); }); if (val != null) s.value = val; return s; }
+  function gaOpts(map, vazio) { var o = vazio ? [['', vazio]] : []; Object.keys(map).forEach(function (k) { o.push([k, map[k]]); }); return o; }
+  function gaSay(t, bad) { GA.msg = t ? { t: t, bad: !!bad } : null; }
+
+  async function gaLoad(manter) {
+    var r = await call({ action: 'proc.list' });
+    if (r && r.ok) { GA.itens = r.itens; GA.agenda = r.agenda || []; if (!GA.cal) { var d = new Date(); GA.cal = { y: d.getFullYear(), m: d.getMonth() }; } }
+    else if (r && !r.expirada) gaSay((r && r.erro) || 'Não foi possível carregar a Gestão Administrativa.', true);
+    if (!manter) { GA.det = null; if (GA.view === 'det') GA.view = 'painel'; }
+    gaRender(); gaBadge();
+  }
+  async function gaOpen(id) {
+    var r = await call({ action: 'proc.get', id: id });
+    if (r && r.ok) { GA.det = r; GA.view = 'det'; GA.act = ''; GA.ped = null; GA.ver = {}; gaRender(); window.scrollTo({ top: $('gaRoot').getBoundingClientRect().top + window.pageYOffset - 70 }); }
+    else if (r && !r.expirada) { gaSay((r && r.erro) || 'Sem acesso a este processo.', true); gaRender(); }
+  }
+  function gaPend() {
+    var me = session.papel, n = 0;
+    GA.itens.forEach(function (p) {
+      if (!gaAberto(p)) return;
+      var meu = p.responsavel === me;
+      if (meu && (p.ciencia === 'pendente' || p.etapa === 'devolvido')) n++;
+      else if (me === 'presidencia' && p.etapa === 'aprovacao') n++;
+      else if (meu && gaVenc(p)) n++;
+    });
+    return n;
+  }
+  function gaBadge() { var n = gaPend(); $('tabA').textContent = n ? 'Gestão (' + n + ')' : 'Gestão'; }
+
+  function gaFilt(list) {
+    var f = GA.f, q = f.q.toLowerCase();
+    return list.filter(function (p) {
+      if (q && (p.numero + ' ' + p.assunto + ' ' + p.descricao + ' ' + p.diretoria + ' ' + gaNome(p.responsavel)).toLowerCase().indexOf(q) < 0) return false;
+      if (f.sit && p.status !== f.sit) return false;
+      if (f.resp && p.responsavel !== f.resp) return false;
+      if (f.dir && p.diretoria.toLowerCase().indexOf(f.dir.toLowerCase()) < 0) return false;
+      if (f.marc && p.prioridade !== f.marc) return false;
+      var ab = p.abertoEm.slice(0, 10);
+      if (f.de && ab < f.de) return false;
+      if (f.ate && ab > f.ate) return false;
+      return true;
+    });
+  }
+  function gaFilterBar(onChange, simples) {
+    var f = GA.f;
+    function mk(label, node, key, ev) { node.addEventListener(ev || 'change', function () { f[key] = node.value; onChange(); }); return gaField(label, node); }
+    var q = gaIn('search', f.q, 'Número, assunto, responsável…');
+    var sit = gaSel(gaOpts(GA_ST, 'Todas as situações'), f.sit);
+    var rs = gaSel([['', 'Todos os setores']].concat(GA_UN.map(function (u) { return [u, gaNome(u)]; })), f.resp);
+    var dir = gaIn('text', f.dir, 'Ex.: Esportes');
+    var de = gaIn('date', f.de), ate = gaIn('date', f.ate);
+    var mc = gaSel(gaOpts(GA_PRIOR, 'Todos os marcadores'), f.marc);
+    var kids = [];
+    if (!simples) kids.push(mk('Buscar', q, 'q', 'input'));
+    kids.push(mk('Situação', sit, 'sit'), mk('Responsável', rs, 'resp'), mk('Diretoria', dir, 'dir', 'input'), mk('Aberto de', de, 'de'), mk('Aberto até', ate, 'ate'));
+    if (!simples) kids.push(mk('Marcador', mc, 'marc'));
+    var limpar = gaBtn('Limpar filtros', 'line', function () { GA.f = { q: '', sit: '', resp: '', dir: '', de: '', ate: '', marc: '' }; gaRender(); });
+    return gaH('div', 'gafilt', [gaH('div', 'gafgrid', kids), limpar]);
+  }
+
+  function gaChips(p) {
+    var ch = [gaH('span', 'gachip st-' + p.status, GA_ST[p.status])];
+    if (gaAberto(p)) ch.push(gaH('span', 'gachip', GA_ETAPA[p.etapa]));
+    if (p.prioridade !== 'normal') ch.push(gaH('span', 'gachip pr-' + p.prioridade, GA_PRIOR[p.prioridade]));
+    if (gaVenc(p)) ch.push(gaH('span', 'gachip venc', 'Prazo vencido'));
+    if (p.sigiloso) ch.push(gaH('span', 'gachip', 'Sigiloso'));
+    if (p.ciencia === 'pendente' && gaAberto(p) && p.responsavel === session.papel) ch.push(gaH('span', 'gachip novo', 'Novo'));
+    return gaH('span', 'gachips', ch);
+  }
+  function gaRow(p, extra) {
+    var main = gaH('button', 'garmain', [
+      gaH('strong', null, p.numero), gaH('span', 'gasub', p.assunto), gaChips(p),
+      gaH('span', 'gam', [gaNome(p.responsavel), p.diretoria, p.prazoFim ? 'Prazo: ' + gaFd(p.prazoFim) : null, p.pecasAnalise ? p.pecasAnalise + ' doc. em análise' : null].filter(Boolean).join(' · '))
+    ], { type: 'button' });
+    main.addEventListener('click', function () { gaOpen(p.id); });
+    return gaH('div', 'garow', [main, extra]);
+  }
+  function gaLista(list, vazio) {
+    if (!list.length) return gaH('p', 'hint', vazio || 'Nenhum processo encontrado.');
+    return gaH('div', 'galist', list.map(function (p) { return gaRow(p); }));
+  }
+
+  /* ----- navegação ----- */
+  function gaRender() {
+    var root = $('gaRoot'); root.textContent = '';
+    var itens = [['painel', 'Painel'], ['inbox', 'Caixa de entrada' + (gaPend() ? ' (' + gaPend() + ')' : '')], ['proc', 'Processos'], ['cal', 'Calendário'], ['rel', 'Relatórios']];
+    if (can('proc.audit')) itens.push(['aud', 'Registro de ações']);
+    var nav = gaH('div', 'ganav', itens.map(function (i) {
+      var b = gaH('button', 'ganavb', i[1], { type: 'button', 'aria-pressed': (GA.view === i[0] || (GA.view === 'det' && i[0] === 'proc')) ? 'true' : 'false' });
+      b.addEventListener('click', function () { GA.view = i[0]; GA.det = null; GA.act = ''; gaSay(null); if (i[0] === 'aud') gaLoadAud(); else gaRender(); });
+      return b;
+    }));
+    root.appendChild(gaH('h3', null, 'Gestão administrativa'));
+    root.appendChild(nav);
+    if (GA.msg) root.appendChild(gaH('div', GA.msg.bad ? 'err' : 'okmsg', GA.msg.t, { role: GA.msg.bad ? 'alert' : 'status' }));
+    var body = gaH('div', 'gabody');
+    root.appendChild(body);
+    ({ painel: gaPainel, inbox: gaInbox, proc: gaProcessos, det: gaDetalhe, cal: gaCal, rel: gaRel, aud: gaAud }[GA.view] || gaPainel)(body);
+  }
+
+  /* ----- painel ----- */
+  function gaPainel(body) {
+    var holder = gaH('div');
+    body.appendChild(gaH('p', 'hint', 'Resumo dos processos que você pode ver. Use os filtros para olhar por período, setor, diretoria ou situação.'));
+    body.appendChild(gaFilterBar(draw, true));
+    body.appendChild(holder);
+    function draw() {
+      holder.textContent = '';
+      var L = gaFilt(GA.itens), ab = L.filter(function (p) { return p.status === 'aberto'; });
+      function tile(n, t, f) { var b = gaH('button', 'gatile' + (f && f.warn && n ? ' warn' : ''), [gaH('b', null, String(n)), gaH('span', null, t)], { type: 'button' }); b.addEventListener('click', function () { GA.view = 'proc'; if (f && f.set) Object.keys(f.set).forEach(function (k) { GA.f[k] = f.set[k]; }); gaRender(); }); return b; }
+      holder.appendChild(gaH('div', 'gatiles', [
+        tile(ab.length, 'Abertos', { set: { sit: 'aberto' } }),
+        tile(L.filter(function (p) { return p.status === 'concluido'; }).length, 'Concluídos', { set: { sit: 'concluido' } }),
+        tile(L.filter(function (p) { return p.status === 'arquivado'; }).length, 'Arquivados', { set: { sit: 'arquivado' } }),
+        tile(L.filter(function (p) { return p.status === 'pausado'; }).length, 'Pausados', { set: { sit: 'pausado' } }),
+        tile(ab.filter(function (p) { return p.etapa === 'analise' || p.etapa === 'revisao'; }).length, 'Aguardando análise'),
+        tile(ab.filter(function (p) { return p.etapa === 'aprovacao'; }).length, 'Aguardando aprovação'),
+        tile(L.filter(gaVenc).length, 'Prazos vencidos', { warn: true }),
+        tile(L.reduce(function (s, p) { return s + (p.pecasAnalise || 0); }, 0), 'Documentos em análise')
+      ]));
+      var tb = gaH('div', 'gatable');
+      tb.appendChild(gaH('div', 'gatr gath', ['Setor', 'Com o setor', 'Vencidos', 'Aguardando ciência', 'Devolvidos'].map(function (x) { return gaH('span', null, x); })));
+      GA_UN.forEach(function (u) {
+        var c = L.filter(function (p) { return p.responsavel === u && gaAberto(p); });
+        tb.appendChild(gaH('div', 'gatr', [gaNome(u), String(c.length), String(c.filter(gaVenc).length), String(c.filter(function (p) { return p.ciencia === 'pendente'; }).length), String(c.filter(function (p) { return p.etapa === 'devolvido'; }).length)].map(function (x) { return gaH('span', null, x); })));
+      });
+      holder.appendChild(gaH('h4', 'gah4', 'Pendências por setor')); holder.appendChild(tb);
+      var lim = new Date(); lim.setDate(lim.getDate() + 7);
+      var ls = lim.getFullYear() + '-' + ('0' + (lim.getMonth() + 1)).slice(-2) + '-' + ('0' + lim.getDate()).slice(-2);
+      var prox = L.filter(function (p) { return gaAberto(p) && p.prazoFim && p.prazoFim <= ls; }).sort(function (a, b) { return a.prazoFim.localeCompare(b.prazoFim); });
+      holder.appendChild(gaH('h4', 'gah4', 'Prazos vencidos e dos próximos 7 dias'));
+      holder.appendChild(gaLista(prox, 'Nenhum prazo vencendo nos próximos dias.'));
+    }
+    draw();
+  }
+
+  /* ----- caixa de entrada ----- */
+  function gaInbox(body) {
+    var me = session.papel, meus = GA.itens.filter(function (p) { return gaAberto(p) && p.responsavel === me; });
+    var novos = meus.filter(function (p) { return p.ciencia === 'pendente'; });
+    if (novos.length) body.appendChild(gaH('div', 'ganotif', '🔔 Você recebeu ' + novos.length + ' ' + (novos.length > 1 ? 'novos encaminhamentos' : 'novo encaminhamento') + '. Confirme a ciência abaixo.'));
+    function grupo(titulo, list, comCiencia) {
+      body.appendChild(gaH('h4', 'gah4', titulo + ' (' + list.length + ')'));
+      if (!list.length) { body.appendChild(gaH('p', 'hint', 'Nada por aqui.')); return; }
+      body.appendChild(gaH('div', 'galist', list.map(function (p) {
+        var ex = comCiencia ? gaBtn('Confirmar ciência', 'btn', async function () { var r = await call({ action: 'proc.act', id: p.id, op: 'ciencia' }); if (r && r.ok) { gaSay('Ciência confirmada em ' + p.numero + '.'); await gaLoad(true); } else gaSay((r && r.erro) || 'Erro.', true), gaRender(); }) : null;
+        return gaRow(p, ex);
+      })));
+    }
+    grupo('Novos encaminhamentos', novos, true);
+    if (me === 'presidencia') grupo('Aguardando a sua aprovação', GA.itens.filter(function (p) { return p.status === 'aberto' && p.etapa === 'aprovacao'; }));
+    grupo('Aguardando a sua análise', meus.filter(function (p) { return p.ciencia !== 'pendente' && (p.etapa === 'analise' || p.etapa === 'revisao'); }));
+    grupo('Devolvidos para complementação', meus.filter(function (p) { return p.etapa === 'devolvido' && p.ciencia !== 'pendente'; }));
+    grupo('Com documentos aguardando análise', GA.itens.filter(function (p) { return gaAberto(p) && p.pecasAnalise > 0 && (p.responsavel === me || me === 'presidencia'); }));
+    grupo('Prazos vencidos sob sua responsabilidade', meus.filter(gaVenc));
+    grupo('Em elaboração por você', meus.filter(function (p) { return p.etapa === 'elaboracao'; }));
+  }
+
+  /* ----- processos ----- */
+  function gaProcessos(body) {
+    var holder = gaH('div'), formBox = gaH('div');
+    var topo = gaH('div', 'gatop', [gaBtn(GA.novo ? 'Fechar formulário' : '+ Novo processo', 'btn', function () { GA.novo = !GA.novo; gaRender(); })]);
+    body.appendChild(topo); body.appendChild(formBox);
+    if (GA.novo) formBox.appendChild(gaNovoForm());
+    body.appendChild(gaFilterBar(draw));
+    body.appendChild(holder);
+    function draw() {
+      holder.textContent = '';
+      var L = gaFilt(GA.itens).sort(function (a, b) { return b.id - a.id; });
+      holder.appendChild(gaH('p', 'hint', L.length + ' processo(s).'));
+      holder.appendChild(gaLista(L));
+    }
+    draw();
+  }
+  function gaNovoForm() {
+    var as = gaIn('text', '', 'Ex.: Nomeação de diretor de esportes'), cat = gaSel(gaOpts(GA_CAT), 'outro'), dir = gaIn('text', '', 'Ex.: Esportes, Tesouraria…');
+    var de = gaTa('', 'Explique o que está sendo solicitado.', 4), pi = gaIn('date'), pf = gaIn('date'), mc = gaSel(gaOpts(GA_PRIOR), 'normal');
+    var para = gaSel([[session.papel, 'Ninguém agora (fico elaborando)']].concat(GA_UN.filter(function (u) { return u !== session.papel; }).map(function (u) { return [u, 'Encaminhar para ' + gaNome(u)]; })), session.papel);
+    var sg = document.createElement('input'); sg.type = 'checkbox';
+    var err = gaH('div', 'err', '', { role: 'alert' }); err.hidden = true;
+    var f = gaH('form', 'gaform', [
+      gaField('Assunto', as), gaField('Tipo de processo', cat), gaField('Diretoria envolvida', dir), gaField('Descrição', de),
+      gaH('div', 'row2', [gaField('Prazo — início', pi), gaField('Prazo — fim', pf)]), gaField('Marcador', mc), gaField('Encaminhar', para),
+      gaH('label', 'gachk', [sg, ' Processo sigiloso (só a Presidência e quem está com o processo veem)']), err,
+      gaH('div', 'actions', [gaH('button', 'btn', 'Abrir processo', { type: 'submit' })])
+    ], { novalidate: 'novalidate' });
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); err.hidden = true;
+      var r = await call({ action: 'proc.open', assunto: as.value, categoria: cat.value, diretoria: dir.value, descricao: de.value, prazoInicio: pi.value, prazoFim: pf.value, prioridade: mc.value, para: para.value, sigiloso: sg.checked });
+      if (r && r.ok) { GA.itens = r.itens; GA.novo = false; gaSay('Processo ' + r.numero + ' aberto.'); gaBadge(); await gaOpen(r.id); }
+      else if (r && !r.expirada) { err.textContent = (r && r.erro) || 'Não foi possível abrir o processo.'; err.hidden = false; }
+    });
+    return gaH('div', 'gabox', [gaH('h4', 'gah4', 'Novo processo administrativo (a numeração PAG-AAAA-0001 é automática)'), f]);
+  }
+
+  /* ----- detalhe do processo ----- */
+  async function gaAcao(id, body, msg) {
+    var r = await call(Object.assign({ action: 'proc.act', id: id }, body));
+    if (r && r.ok) { GA.itens = r.itens; GA.act = ''; gaSay(msg || 'Feito.'); gaBadge(); await gaOpen(id); return true; }
+    if (r && !r.expirada) { gaSay((r && r.erro) || 'Não foi possível concluir.', true); gaRender(); }
+    return false;
+  }
+  function gaDetalhe(body) {
+    var d = GA.det; if (!d) { body.appendChild(gaH('p', 'hint', 'Escolha um processo na lista.')); return; }
+    var p = d.processo, me = session.papel, agir = (me === 'presidencia' || p.responsavel === me), aberto = p.status === 'aberto';
+    body.appendChild(gaBtn('← Voltar à lista', 'line', function () { GA.view = 'proc'; GA.det = null; GA.act = ''; gaRender(); }));
+    body.appendChild(gaH('div', 'gahead', [gaH('div', 'kicker', p.numero), gaH('h4', 'gatitle', p.assunto), gaChips(p)]));
+    var info = [['Tipo', GA_CAT[p.categoria] || p.categoria], ['Diretoria', p.diretoria || '—'], ['Aberto por', gaNome(p.abertoPor) + ' em ' + gaFdh(p.abertoEm)], ['Com o setor', gaNome(p.responsavel)], ['Prazo', gaFd(p.prazoInicio) + ' a ' + gaFd(p.prazoFim)], ['Última atualização', gaFdh(p.atualizadoEm) + ' (' + gaNome(p.atualizadoPor) + ')']];
+    if (p.status === 'pausado') info.push(['Pausa', p.pausaMotivo + (p.pausaPrevisao ? ' — retomada prevista ' + gaFd(p.pausaPrevisao) : '')]);
+    body.appendChild(gaH('dl', 'gainfo', info.map(function (i) { return gaH('div', null, [gaH('dt', null, i[0]), gaH('dd', null, i[1])]); })));
+    if (p.descricao) body.appendChild(gaH('p', 'gadesc', p.descricao));
+    /* ações */
+    var acts = [];
+    if (agir && gaAberto(p) && p.responsavel === me && p.ciencia === 'pendente') acts.push(gaBtn('Confirmar ciência', 'btn', function () { gaAcao(p.id, { op: 'ciencia' }, 'Ciência confirmada.'); }));
+    if (agir && aberto) {
+      acts.push(gaBtn('Encaminhar', 'line', function () { GA.act = 'encaminhar'; gaRender(); }));
+      acts.push(gaBtn('Devolver', 'line', function () { GA.act = 'devolver'; gaRender(); }));
+      acts.push(gaBtn('Despacho / parecer', 'line', function () { GA.act = 'despacho'; gaRender(); }));
+      acts.push(gaBtn('Prazo', 'line', function () { GA.act = 'prazo'; gaRender(); }));
+      acts.push(gaBtn('Marcador', 'line', function () { GA.act = 'marcador'; gaRender(); }));
+      acts.push(gaBtn('Pausar', 'line', function () { GA.act = 'pausar'; gaRender(); }));
+      acts.push(gaBtn('Concluir', 'line', function () { GA.act = 'concluir'; gaRender(); }));
+      if (me === 'presidencia' && p.etapa === 'aprovacao') acts.push(gaBtn('Decidir (aprovar / devolver)', 'btn', function () { GA.act = 'aprovar'; gaRender(); }));
+    }
+    if (agir && p.status === 'pausado') acts.push(gaBtn('Retomar processo', 'btn', function () { gaAcao(p.id, { op: 'retomar' }, 'Processo retomado.'); }));
+    if (agir && p.status === 'concluido') acts.push(gaBtn('Arquivar', 'line', function () { GA.act = 'arquivar'; gaRender(); }));
+    if (me === 'presidencia' && (p.status === 'concluido' || p.status === 'arquivado')) acts.push(gaBtn('Reabrir', 'line', function () { gaAcao(p.id, { op: 'reabrir' }, 'Processo reaberto.'); }));
+    acts.push(gaBtn('Anotação interna', 'line', function () { GA.act = 'nota'; gaRender(); }));
+    acts.push(gaBtn('Relacionar', 'line', function () { GA.act = 'relacionar'; gaRender(); }));
+    acts.push(gaBtn('Exportar PDF', 'line', function () { gaPrintProc(); }));
+    body.appendChild(gaH('div', 'gaacts', acts));
+    if (GA.act) body.appendChild(gaActForm(GA.act, p, d));
+    /* documentos */
+    body.appendChild(gaH('h4', 'gah4', 'Documentos e anexos'));
+    gaPecas(body, d, p, agir && aberto);
+    /* relacionados */
+    if (d.relacionados.length) {
+      body.appendChild(gaH('h4', 'gah4', 'Processos relacionados'));
+      body.appendChild(gaH('div', 'galist', d.relacionados.map(function (r) { var b = gaH('button', 'garmain', [gaH('strong', null, r.numero), gaH('span', 'gasub', r.assunto)], { type: 'button' }); b.addEventListener('click', function () { gaOpen(r.id); }); return gaH('div', 'garow', b); })));
+    }
+    /* histórico */
+    body.appendChild(gaH('h4', 'gah4', 'Histórico de movimentações (' + d.movimentos.length + ')'));
+    body.appendChild(gaH('ol', 'gatl', d.movimentos.map(function (m) {
+      var quem = gaNome(m.por) + (m.para ? ' → ' + gaNome(m.para) : '');
+      return gaH('li', 'gatli mv-' + m.tipo, [gaH('span', 'gatlh', [gaH('b', null, GA_MOV[m.tipo] || m.tipo), ' · ' + gaFdh(m.quando) + ' · ' + quem]), m.texto ? gaH('span', 'gatlt', m.texto) : null]);
+    })));
+  }
+  function gaActForm(kind, p, d) {
+    var txt = gaTa('', '', 4), err = gaH('div', 'err', '', { role: 'alert' }); err.hidden = true;
+    var campos = [], titulo = '', body = null, btnTxt = 'Confirmar';
+    if (kind === 'encaminhar' || kind === 'devolver') {
+      var dest = gaSel(GA_UN.filter(function (u) { return u !== p.responsavel; }).map(function (u) { return [u, gaNome(u)]; }));
+      campos.push(gaField(kind === 'devolver' ? 'Devolver para' : 'Encaminhar para', dest));
+      var et = null;
+      if (kind === 'encaminhar') { et = gaSel([['analise', 'Para análise'], ['revisao', 'Para revisão (ex.: Vice-Presidência)'], ['aprovacao', 'Para aprovação da Presidência']]); campos.push(gaField('Finalidade', et)); }
+      txt.placeholder = kind === 'devolver' ? 'O que precisa ser complementado ou corrigido? (obrigatório)' : 'Despacho de encaminhamento (opcional)';
+      campos.push(gaField(kind === 'devolver' ? 'Motivo' : 'Despacho', txt));
+      titulo = kind === 'devolver' ? 'Devolver para complementação' : 'Encaminhar processo';
+      body = function () { return { op: kind, para: dest.value, etapa: et ? et.value : '', texto: txt.value }; };
+    } else if (kind === 'despacho') {
+      var tp = gaSel([['despacho', 'Despacho'], ['parecer', 'Parecer']]); txt.placeholder = 'Escreva o texto.';
+      campos.push(gaField('Tipo', tp), gaField('Texto', txt)); titulo = 'Registrar despacho ou parecer';
+      body = function () { return { op: tp.value, texto: txt.value }; };
+    } else if (kind === 'prazo') {
+      var pi = gaIn('date', p.prazoInicio), pf = gaIn('date', p.prazoFim);
+      campos.push(gaH('div', 'row2', [gaField('Início', pi), gaField('Fim', pf)])); titulo = 'Definir prazo';
+      body = function () { return { op: 'prazo', prazoInicio: pi.value, prazoFim: pf.value }; };
+    } else if (kind === 'marcador') {
+      var mc = gaSel(gaOpts(GA_PRIOR), p.prioridade); campos.push(gaField('Marcador', mc)); titulo = 'Marcador do processo';
+      body = function () { return { op: 'marcador', prioridade: mc.value }; };
+    } else if (kind === 'pausar') {
+      var pv = gaIn('date'); txt.placeholder = 'Justificativa da pausa (obrigatória)';
+      campos.push(gaField('Justificativa', txt), gaField('Previsão de retomada', pv)); titulo = 'Pausar processo';
+      body = function () { return { op: 'pausar', texto: txt.value, previsao: pv.value }; };
+    } else if (kind === 'concluir' || kind === 'arquivar') {
+      txt.placeholder = 'Observação (opcional)'; campos.push(gaField('Observação', txt)); titulo = kind === 'concluir' ? 'Concluir processo' : 'Arquivar processo';
+      body = function () { return { op: kind, texto: txt.value }; };
+    } else if (kind === 'nota') {
+      txt.placeholder = 'Anotação interna (aparece no histórico).'; campos.push(gaField('Anotação', txt)); titulo = 'Anotação interna'; btnTxt = 'Salvar anotação';
+      body = function () { return { op: 'nota', texto: txt.value }; };
+    } else if (kind === 'aprovar') {
+      var dc = gaSel([['aprovado', 'Aprovar'], ['devolvido', 'Devolver para correção']]);
+      var dd = gaSel(GA_UN.filter(function (u) { return u !== 'presidencia'; }).map(function (u) { return [u, gaNome(u)]; }), p.abertoPor !== 'presidencia' ? p.abertoPor : 'secretaria');
+      txt.placeholder = 'Decisão / observações (obrigatório se devolver)';
+      campos.push(gaField('Decisão', dc), gaField('Se devolver, para', dd), gaField('Observações', txt)); titulo = 'Decisão da Presidência'; btnTxt = 'Registrar decisão';
+      body = function () { return { op: 'aprovar', decisao: dc.value, para: dd.value, texto: txt.value }; };
+    } else if (kind === 'relacionar') {
+      var marc = {}; d.relacionados.forEach(function (r) { marc[r.id] = true; });
+      var lista = d.outros.map(function (o) { var c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!marc[o.id]; c.value = o.id; return gaH('label', 'gachk', [c, ' ' + o.numero + ' — ' + o.assunto]); });
+      campos.push(lista.length ? gaH('div', 'galist', lista) : gaH('p', 'hint', 'Não há outros processos para relacionar.')); titulo = 'Relacionar processos'; btnTxt = 'Salvar relações';
+      body = function () { return { op: 'relacionar', relacionados: lista.map(function (l) { return l.querySelector('input'); }).filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); }) }; };
+    }
+    var f = gaH('form', 'gaform', [gaH('h4', 'gah4', titulo)].concat(campos, [err, gaH('div', 'actions', [gaH('button', 'btn', btnTxt, { type: 'submit' }), gaBtn('Cancelar', 'line', function () { GA.act = ''; gaRender(); })])]), { novalidate: 'novalidate' });
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); err.hidden = true;
+      var ok = await gaAcao(p.id, body(), 'Registrado.');
+      if (!ok && GA.msg && GA.msg.bad) { /* mensagem já exibida no topo */ }
+    });
+    return gaH('div', 'gabox', f);
+  }
+
+  /* ----- documentos do processo ----- */
+  function gaPecas(body, d, p, podeEditar) {
+    var me = session.papel, porDoc = {};
+    d.pecas.forEach(function (x) { (porDoc[x.docId] = porDoc[x.docId] || []).push(x); });
+    var ids = Object.keys(porDoc);
+    if (!ids.length) body.appendChild(gaH('p', 'hint', 'Nenhum documento ou anexo neste processo ainda.'));
+    ids.forEach(function (id) {
+      var vs = porDoc[id].sort(function (a, b) { return Number(b.versao) - Number(a.versao); }), u = vs[0];
+      var linha = [gaH('strong', null, u.titulo), gaH('span', 'gachips', [gaH('span', 'gachip', u.tipo === 'anexo' ? 'Anexo' : 'v' + u.versao), u.tipo === 'documento' ? gaH('span', 'gachip pe-' + u.estado, GA_PE[u.estado]) : null])];
+      var meta = 'Elaborado por ' + gaNome(u.elaboradoPor) + ' em ' + gaFdh(u.elaboradoEm) + (u.revisadoPor ? ' · Revisado por ' + gaNome(u.revisadoPor) : '') + (u.aprovadoPor ? ' · Aprovado por ' + gaNome(u.aprovadoPor) + ' em ' + gaFdh(u.aprovadoEm) : '');
+      var bt = [];
+      var ver = gaBtn(GA.ver[id] ? 'Ocultar' : 'Ver', 'line', function () { GA.ver[id] = !GA.ver[id]; gaRender(); }); bt.push(ver);
+      if (u.tipo === 'documento') {
+        if (podeEditar && (u.estado !== 'aprovado' || me === 'presidencia')) bt.push(gaBtn('Nova versão', 'line', function () { GA.ped = { docId: id, tipo: 'documento', titulo: u.titulo, modelo: u.modelo, conteudo: u.conteudo, link: '' }; gaRender(); }));
+        if (podeEditar && (u.estado === 'rascunho' || u.estado === 'devolvido')) bt.push(gaBtn('Enviar para análise', 'line', function () { gaEstado(p.id, id, 'analise'); }));
+        if (aberto_(p) && me !== 'ouvidoria' && u.estado === 'analise') bt.push(gaBtn('Marcar revisado', 'line', function () { gaEstado(p.id, id, 'revisado'); }));
+        if (aberto_(p) && me !== 'ouvidoria' && (u.estado === 'analise' || u.estado === 'revisado')) bt.push(gaBtn('Devolver', 'line', function () { var t = window.prompt('O que precisa ser corrigido?'); if (t) gaEstado(p.id, id, 'devolvido', t); }));
+        if (aberto_(p) && me === 'presidencia' && (u.estado === 'revisado' || u.estado === 'analise')) bt.push(gaBtn('Aprovar', 'btn', function () { gaEstado(p.id, id, 'aprovado'); }));
+      }
+      if (me === 'presidencia') { var rm = gaBtn('Retirar', 'line', function () { }); armBtn(rm, 'Retirar', async function () { var r = await call({ action: 'peca.remove', processoId: p.id, docId: id }); if (r && r.ok) { gaSay('Documento retirado.'); await gaOpen(p.id); } else { gaSay((r && r.erro) || 'Erro.', true); gaRender(); } }); bt.push(rm); }
+      var card = gaH('div', 'gapeca', [gaH('div', 'gapt', linha), gaH('div', 'gam', meta), gaH('div', 'gaacts', bt)]);
+      if (GA.ver[id]) {
+        if (u.tipo === 'anexo') { var a = gaH('a', 'btn line', 'Abrir anexo', { href: u.link, target: '_blank', rel: 'noopener noreferrer' }); card.appendChild(a); }
+        else {
+          card.appendChild(gaH('pre', 'gapre', u.conteudo));
+          if (vs.length > 1) card.appendChild(gaH('details', 'gavers', [gaH('summary', null, 'Versões anteriores (' + (vs.length - 1) + ')')].concat(vs.slice(1).map(function (v) { return gaH('div', 'gaver', [gaH('b', null, 'v' + v.versao + ' · ' + gaFdh(v.elaboradoEm) + ' · ' + gaNome(v.elaboradoPor)), gaH('pre', 'gapre', v.conteudo)]); }))));
+        }
+      }
+      body.appendChild(card);
+    });
+    if (podeEditar) {
+      if (GA.ped) body.appendChild(gaPecaForm(p));
+      else body.appendChild(gaH('div', 'gaacts', [gaBtn('+ Novo documento', 'btn', function () { GA.ped = { docId: '', tipo: 'documento', titulo: '', modelo: '', conteudo: '', link: '' }; gaRender(); }), gaBtn('+ Anexar link', 'line', function () { GA.ped = { docId: '', tipo: 'anexo', titulo: '', modelo: '', conteudo: '', link: '' }; gaRender(); })]));
+    }
+  }
+  function aberto_(p) { return p.status === 'aberto'; }
+  async function gaEstado(pid, docId, estado, texto) {
+    var r = await call({ action: 'peca.estado', processoId: pid, docId: docId, estado: estado, texto: texto || '' });
+    if (r && r.ok) { gaSay('Documento: ' + (GA_PE[estado] || estado).toLowerCase() + '.'); await gaLoad(true); await gaOpen(pid); }
+    else if (r && !r.expirada) { gaSay((r && r.erro) || 'Erro.', true); gaRender(); }
+  }
+  function gaPecaForm(p) {
+    var x = GA.ped, anexo = x.tipo === 'anexo';
+    var modelo = gaSel([['', 'Sem modelo']].concat(Object.keys(GA_MODELOS).map(function (k) { return [k, GA_MODELOS[k][0]]; })), x.modelo || '');
+    var ti = gaIn('text', x.titulo, 'Título do documento'), ct = gaTa(x.conteudo, 'Texto do documento', 12), lk = gaIn('url', x.link, 'https://…');
+    modelo.addEventListener('change', function () { var m = GA_MODELOS[modelo.value]; if (m) { if (!ti.value) ti.value = m[0]; if (!ct.value || window.confirm('Substituir o texto atual pelo modelo?')) ct.value = m[1]; } });
+    var err = gaH('div', 'err', '', { role: 'alert' }); err.hidden = true;
+    var campos = anexo ? [gaField('Título do anexo', ti), gaField('Link (Drive, PDF…)', lk)] : [gaField('Modelo padronizado', modelo), gaField('Título', ti), gaField('Conteúdo', ct)];
+    var f = gaH('form', 'gaform', [gaH('h4', 'gah4', anexo ? 'Novo anexo' : (x.docId ? 'Nova versão do documento' : 'Novo documento'))].concat(campos, [err, gaH('div', 'actions', [gaH('button', 'btn', 'Salvar', { type: 'submit' }), gaBtn('Cancelar', 'line', function () { GA.ped = null; gaRender(); })])]), { novalidate: 'novalidate' });
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); err.hidden = true;
+      var r = await call({ action: 'peca.save', processoId: p.id, docId: x.docId, tipo: x.tipo, titulo: ti.value, modelo: modelo.value, conteudo: ct.value, link: lk.value });
+      if (r && r.ok) { GA.ped = null; gaSay('Documento salvo (versão ' + r.versao + ').'); await gaLoad(true); await gaOpen(p.id); }
+      else if (r && !r.expirada) { err.textContent = (r && r.erro) || 'Não foi possível salvar.'; err.hidden = false; }
+    });
+    return gaH('div', 'gabox', f);
+  }
+
+  /* ----- calendário ----- */
+  function gaCal(body) {
+    var c = GA.cal, ev = {};
+    function add(dt, o) { (ev[dt] = ev[dt] || []).push(o); }
+    GA.agenda.forEach(function (a) { add(a.data, { t: (a.hora ? a.hora + ' ' : '') + a.titulo, tipo: a.tipo, ag: a }); });
+    GA.itens.forEach(function (p) { if (gaAberto(p) && p.prazoFim) add(p.prazoFim, { t: 'Prazo: ' + p.numero, tipo: 'prazo', p: p }); });
+    var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    body.appendChild(gaH('div', 'gacalh', [gaBtn('‹', 'line', function () { c.m--; if (c.m < 0) { c.m = 11; c.y--; } gaRender(); }, 'Mês anterior'), gaH('strong', null, meses[c.m] + ' de ' + c.y), gaBtn('›', 'line', function () { c.m++; if (c.m > 11) { c.m = 0; c.y++; } gaRender(); }, 'Próximo mês')]));
+    var grade = gaH('div', 'gacal');
+    ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].forEach(function (n) { grade.appendChild(gaH('span', 'gacd gacw', n)); });
+    var prim = new Date(c.y, c.m, 1).getDay(), dias = new Date(c.y, c.m + 1, 0).getDate();
+    for (var i = 0; i < prim; i++) grade.appendChild(gaH('span', 'gacd vazio'));
+    var dt = new Date(); var hojeS = gaHoje();
+    var dataIn = gaIn('date', GA.calSel || '');
+    for (var d = 1; d <= dias; d++) (function (d) {
+      var s = c.y + '-' + ('0' + (c.m + 1)).slice(-2) + '-' + ('0' + d).slice(-2), L = ev[s] || [];
+      var cel = gaH('button', 'gacd' + (s === hojeS ? ' hoje' : '') + (s === GA.calSel ? ' sel' : ''), [gaH('b', null, String(d))].concat(L.slice(0, 3).map(function (o) { return gaH('span', 'gaev ev-' + o.tipo, o.t); }), L.length > 3 ? [gaH('span', 'gaev', '+' + (L.length - 3))] : []), { type: 'button', 'aria-label': d + ' de ' + meses[c.m] + (L.length ? ', ' + L.length + ' compromisso(s)' : '') });
+      cel.addEventListener('click', function () { GA.calSel = s; dataIn.value = s; gaRender(); });
+      grade.appendChild(cel);
+    })(d);
+    body.appendChild(grade);
+    var pref = c.y + '-' + ('0' + (c.m + 1)).slice(-2);
+    var lista = Object.keys(ev).filter(function (k) { return k.indexOf(pref) === 0; }).sort();
+    body.appendChild(gaH('h4', 'gah4', 'Compromissos do mês'));
+    if (!lista.length) body.appendChild(gaH('p', 'hint', 'Nada marcado neste mês.'));
+    else body.appendChild(gaH('div', 'galist', lista.reduce(function (acc, k) {
+      ev[k].forEach(function (o) {
+        var ex = null;
+        if (o.ag && (o.ag.criadoPor === session.papel || session.papel === 'presidencia')) { ex = gaBtn('Remover', 'line', async function () { var r = await call({ action: 'agenda.remove', id: o.ag.id }); if (r && r.ok) { GA.agenda = r.agenda; gaSay('Compromisso removido.'); } else gaSay((r && r.erro) || 'Erro.', true); gaRender(); }); }
+        var main = gaH('span', 'garmain', [gaH('strong', null, gaFd(k)), gaH('span', 'gasub', o.t), gaH('span', 'gachip ev-' + o.tipo, o.tipo === 'reuniao' ? 'Reunião' : o.tipo === 'prazo' ? 'Prazo' : 'Atividade')]);
+        if (o.p) { main = gaH('button', 'garmain', [gaH('strong', null, gaFd(k)), gaH('span', 'gasub', o.t + ' — ' + o.p.assunto), gaH('span', 'gachip ev-prazo', 'Prazo')], { type: 'button' }); main.addEventListener('click', function () { gaOpen(o.p.id); }); }
+        acc.push(gaH('div', 'garow', [main, ex]));
+      });
+      return acc;
+    }, [])));
+    var ti = gaIn('text', '', 'Ex.: Reunião da diretoria'), hr = gaIn('time'), tp = gaSel([['reuniao', 'Reunião'], ['atividade', 'Atividade'], ['prazo', 'Prazo']]);
+    var pr = gaSel([['', 'Sem processo']].concat(GA.itens.filter(gaAberto).map(function (p) { return [String(p.id), p.numero + ' — ' + p.assunto.slice(0, 40)]; })));
+    var err = gaH('div', 'err', '', { role: 'alert' }); err.hidden = true;
+    var f = gaH('form', 'gaform', [gaH('h4', 'gah4', 'Novo compromisso'), gaField('Título', ti), gaH('div', 'row2', [gaField('Data', dataIn), gaField('Hora (opcional)', hr)]), gaH('div', 'row2', [gaField('Tipo', tp), gaField('Processo (opcional)', pr)]), err, gaH('div', 'actions', [gaH('button', 'btn', 'Adicionar ao calendário', { type: 'submit' })])], { novalidate: 'novalidate' });
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); err.hidden = true;
+      var r = await call({ action: 'agenda.save', titulo: ti.value, data: dataIn.value, hora: hr.value, tipo: tp.value, processoId: pr.value });
+      if (r && r.ok) { GA.agenda = r.agenda; GA.calSel = ''; gaSay('Compromisso adicionado.'); gaRender(); }
+      else if (r && !r.expirada) { err.textContent = (r && r.erro) || 'Não foi possível salvar.'; err.hidden = false; }
+    });
+    body.appendChild(gaH('div', 'gabox', f));
+  }
+
+  /* ----- relatórios ----- */
+  function gaRel(body) {
+    var holder = gaH('div', 'garel');
+    body.appendChild(gaH('p', 'hint', 'Relatórios dos processos que você pode ver. Os filtros valem para as tabelas e para a exportação.'));
+    body.appendChild(gaFilterBar(draw, true));
+    body.appendChild(holder);
+    function tabela(cab, linhas) {
+      var t = gaH('div', 'gatable'); t.appendChild(gaH('div', 'gatr gath', cab.map(function (x) { return gaH('span', null, x); })));
+      linhas.forEach(function (l) { t.appendChild(gaH('div', 'gatr', l.map(function (x) { return gaH('span', null, String(x)); }))); });
+      if (!linhas.length) t.appendChild(gaH('p', 'hint', 'Sem dados.'));
+      return t;
+    }
+    function draw() {
+      holder.textContent = '';
+      var L = gaFilt(GA.itens);
+      holder.appendChild(gaH('div', 'gaacts', [
+        gaBtn('Exportar planilha (CSV)', 'btn', function () { gaCsv(L); }),
+        gaBtn('Imprimir / salvar PDF', 'line', function () { gaPrintRel(holder); })
+      ]));
+      holder.appendChild(gaH('p', 'hint', L.length + ' processo(s) no filtro.'));
+      holder.appendChild(gaH('h4', 'gah4', 'Movimentação e produtividade por setor'));
+      holder.appendChild(tabela(['Setor', 'Processos abertos por ele', 'Com o setor agora', 'Encerrados (último ato)', 'Prazos vencidos', 'Tempo médio até encerrar'], GA_UN.map(function (u) {
+        var enc = L.filter(function (p) { return !gaAberto(p) && p.atualizadoPor === u; });
+        var med = enc.length ? Math.round(enc.reduce(function (s, p) { return s + (new Date(p.atualizadoEm) - new Date(p.abertoEm)) / 86400000; }, 0) / enc.length * 10) / 10 + ' dias' : '—';
+        return [gaNome(u), L.filter(function (p) { return p.abertoPor === u; }).length, L.filter(function (p) { return p.responsavel === u && gaAberto(p); }).length, enc.length, L.filter(function (p) { return p.responsavel === u && gaVenc(p); }).length, med];
+      })));
+      var meses = {};
+      L.forEach(function (p) { var k = p.abertoEm.slice(0, 7); (meses[k] = meses[k] || { a: 0, e: 0 }).a++; });
+      L.filter(function (p) { return !gaAberto(p); }).forEach(function (p) { var k = p.atualizadoEm.slice(0, 7); (meses[k] = meses[k] || { a: 0, e: 0 }).e++; });
+      holder.appendChild(gaH('h4', 'gah4', 'Por mês'));
+      holder.appendChild(tabela(['Mês', 'Abertos', 'Encerrados'], Object.keys(meses).sort().map(function (k) { return [k.slice(5) + '/' + k.slice(0, 4), meses[k].a, meses[k].e]; })));
+      var cats = {}; L.forEach(function (p) { cats[p.categoria] = (cats[p.categoria] || 0) + 1; });
+      holder.appendChild(gaH('h4', 'gah4', 'Por tipo de processo'));
+      holder.appendChild(tabela(['Tipo', 'Quantidade'], Object.keys(cats).map(function (k) { return [GA_CAT[k] || k, cats[k]]; })));
+      var dirs = {}; L.forEach(function (p) { var k = p.diretoria || '(não informada)'; dirs[k] = dirs[k] || { t: 0, v: 0 }; dirs[k].t++; if (gaVenc(p)) dirs[k].v++; });
+      holder.appendChild(gaH('h4', 'gah4', 'Por diretoria envolvida'));
+      holder.appendChild(tabela(['Diretoria', 'Processos', 'Com prazo vencido'], Object.keys(dirs).map(function (k) { return [k, dirs[k].t, dirs[k].v]; })));
+    }
+    draw();
+  }
+  function gaCelula(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+  function gaCsv(L) {
+    var linhas = [['Número', 'Assunto', 'Tipo', 'Diretoria', 'Responsável', 'Situação', 'Etapa', 'Marcador', 'Aberto em', 'Prazo final', 'Atualizado em']].concat(L.map(function (p) { return [p.numero, p.assunto, GA_CAT[p.categoria] || p.categoria, p.diretoria, gaNome(p.responsavel), GA_ST[p.status], GA_ETAPA[p.etapa], GA_PRIOR[p.prioridade], gaFd(p.abertoEm.slice(0, 10)), gaFd(p.prazoFim), gaFdh(p.atualizadoEm)]; }));
+    var txt = '﻿' + linhas.map(function (l) { return l.map(gaCelula).join(';'); }).join('\r\n');
+    var url = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'processos-rep-' + gaHoje() + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function gaImprimir() {
+    document.body.classList.add('print-ga');
+    try { window.print(); } finally { setTimeout(function () { document.body.classList.remove('print-ga'); }, 600); }
+  }
+  function gaPrintRel(holder) {
+    var box = $('gaPrint'); box.textContent = '';
+    box.appendChild(gaH('h1', null, 'Diário Oficial R.E.P. — Relatório da Gestão Administrativa'));
+    box.appendChild(gaH('p', null, 'Gerado em ' + gaFd(gaHoje()) + ' por ' + gaNome(session.papel)));
+    box.appendChild(holder.cloneNode(true));
+    Array.prototype.forEach.call(box.querySelectorAll('.gaacts'), function (n) { n.remove(); });
+    gaImprimir();
+  }
+  function gaPrintProc() {
+    var d = GA.det, p = d.processo, box = $('gaPrint'); box.textContent = '';
+    box.appendChild(gaH('h1', null, 'Diário Oficial R.E.P. — Gestão Administrativa'));
+    box.appendChild(gaH('h2', null, p.numero + ' — ' + p.assunto));
+    [['Tipo', GA_CAT[p.categoria]], ['Diretoria', p.diretoria || '—'], ['Situação', GA_ST[p.status] + ' · ' + GA_ETAPA[p.etapa]], ['Com o setor', gaNome(p.responsavel)], ['Aberto', gaNome(p.abertoPor) + ' em ' + gaFdh(p.abertoEm)], ['Prazo', gaFd(p.prazoInicio) + ' a ' + gaFd(p.prazoFim)]].forEach(function (i) { box.appendChild(gaH('p', null, [gaH('b', null, i[0] + ': '), i[1]])); });
+    if (p.descricao) box.appendChild(gaH('p', null, p.descricao));
+    box.appendChild(gaH('h3', null, 'Histórico de movimentações'));
+    box.appendChild(gaH('ol', null, d.movimentos.map(function (m) { return gaH('li', null, gaFdh(m.quando) + ' — ' + (GA_MOV[m.tipo] || m.tipo) + ' — ' + gaNome(m.por) + (m.para ? ' → ' + gaNome(m.para) : '') + (m.texto ? ': ' + m.texto : '')); })));
+    var ult = {};
+    d.pecas.forEach(function (x) { if (!ult[x.docId] || Number(x.versao) > Number(ult[x.docId].versao)) ult[x.docId] = x; });
+    Object.keys(ult).forEach(function (k) { var x = ult[k]; box.appendChild(gaH('h3', null, x.titulo + (x.tipo === 'anexo' ? ' (anexo)' : ' — v' + x.versao + ' — ' + GA_PE[x.estado]))); box.appendChild(gaH('pre', 'gapre', x.tipo === 'anexo' ? x.link : x.conteudo)); });
+    gaImprimir();
+  }
+
+  /* ----- registro de ações (Presidência) ----- */
+  async function gaLoadAud() {
+    var r = await call({ action: 'proc.auditoria' });
+    if (r && r.ok) GA.aud = r.itens; else if (r && !r.expirada) gaSay((r && r.erro) || 'Erro.', true);
+    gaRender();
+  }
+  function gaAud(body) {
+    body.appendChild(gaH('p', 'hint', 'Registro das últimas ações feitas nos processos (quem, quando e o quê).'));
+    var t = gaH('div', 'gatable');
+    t.appendChild(gaH('div', 'gatr gath', ['Quando', 'Processo', 'Quem', 'Ação', 'Detalhe'].map(function (x) { return gaH('span', null, x); })));
+    GA.aud.forEach(function (m) { t.appendChild(gaH('div', 'gatr', [gaFdh(m.quando), m.numero, gaNome(m.por), (GA_MOV[m.tipo] || m.tipo) + (m.para ? ' → ' + gaNome(m.para) : ''), m.texto].map(function (x) { return gaH('span', null, x); }))); });
+    if (!GA.aud.length) t.appendChild(gaH('p', 'hint', 'Ainda não há registros.'));
+    body.appendChild(t);
+  }
+  function loadGestao() { GA.view = GA.view === 'det' ? 'painel' : GA.view; gaLoad(false); }
+
 
   /* secretaria: publicar documentos */
   var TIPO_MAP = { 'Edital de convocação': 'Edital' };
