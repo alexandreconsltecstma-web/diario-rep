@@ -497,6 +497,25 @@ footer .credit { padding-right: 62px; }
   @keyframes shine2 { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 }
 
+
+/* ouvidoria e secretaria: filtros, transcrição */
+.ouvbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+.ouvbar input { grid-column: 1 / -1; }
+.ouvbar input, .ouvbar select, .pubbar input, .pubbar select { font: inherit; font-size: 0.86rem; padding: 9px 10px; border: 1px solid var(--field); border-radius: 6px; background: var(--surface); color: inherit; min-width: 0; width: 100%; }
+.pubbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 6px 0 10px; }
+@media (min-width: 560px) { .pubbar { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.badge.late { background: #b3261e; color: #fff; }
+.badge.wait { background: var(--gold-fill); color: var(--on-gold); }
+.ocrrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -4px 0 18px; }
+.ocrrow .hint { flex: 1 1 220px; }
+.ocr-prog { width: 100%; height: 10px; accent-color: var(--navy); }
+#ocrOut { min-height: 220px; font-family: var(--sans); }
+.numsug button { font: inherit; background: none; border: 0; padding: 0; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.pubprev { margin: 0 0 18px; }
+#ocrBox .field { margin-top: 14px; }
+#ocrBox .check { margin-top: 10px; }
+.draftnote { font-size: 0.76rem; color: var(--muted); }
+
 /* respiro: mais espaço entre blocos, textos e cartões */
 body { line-height: 1.6; }
 .top-in { padding-block: 30px; gap: 22px 32px; }
@@ -999,7 +1018,7 @@ Pauta: eleição da comissão da gincana e informes da ouvidoria.</textarea></di
             <p class="hint">O documento aparece na hora na lista pública do Diário. Confira o número e a data antes de publicar.</p>
             <div class="row2">
               <div class="field"><label for="pubTipo">Tipo</label><select id="pubTipo"><option>Portaria</option><option>Resolução</option><option>Ata</option><option>Edital</option><option>Comunicado</option><option>Prestação de contas</option></select></div>
-              <div class="field"><label for="pubNum">Número / ano</label><input type="text" id="pubNum" placeholder="Ex.: 0051/2026" maxlength="30"></div>
+              <div class="field"><label for="pubNum">Número / ano</label><input type="text" id="pubNum" placeholder="Ex.: 0051/2026" maxlength="30"><span class="hint numsug" id="pubNumSug"></span></div>
             </div>
             <div class="row2">
               <div class="field"><label for="pubData">Data do documento</label><input type="date" id="pubData"></div>
@@ -1007,14 +1026,29 @@ Pauta: eleição da comissão da gincana e informes da ouvidoria.</textarea></di
             </div>
             <div class="field"><label for="pubTitulo">Do que se trata (título ou resumo)</label><input type="text" id="pubTitulo" maxlength="700" placeholder="Explique em uma frase do que trata o documento"></div>
             <div class="field"><label for="pubFile">Anexar o documento escaneado (PDF, JPG ou PNG, até 6 MB)</label><input type="file" id="pubFile" accept="application/pdf,image/jpeg,image/png"><span class="hint" id="pubFileInfo">Escaneie o papel com o celular ou com o scanner da escola e anexe aqui. O arquivo fica público junto com o documento.</span></div>
+            <div class="ocrrow"><button class="btn line" type="button" id="pubOcr" disabled>Transcrever o anexo para texto</button><span class="hint" id="pubOcrInfo">Lê a foto ou o PDF e preenche o "Texto completo" abaixo. Confira antes de publicar.</span></div>
             <div class="field"><label for="pubTexto">Texto completo (opcional)</label><textarea id="pubTexto" maxlength="20000" placeholder="Cole aqui o texto do documento para os estudantes poderem ler no site."></textarea></div>
             <div class="field"><label for="pubLink">Link externo, se não for anexar arquivo (opcional)</label><input type="text" inputmode="url" id="pubLink" maxlength="500" placeholder="https://..."></div>
             <div class="err" id="pubErr" role="alert" hidden></div>
             <div class="okmsg" id="pubOk" role="status" hidden></div>
-            <div class="actions"><button class="btn" type="submit" id="pubSend">Publicar no Diário</button><button class="btn line" type="button" id="pubCancelEdit" hidden>Cancelar edição</button><button class="btn line" type="button" id="pubFromAta">Usar a ata do gerador</button></div>
+            <div class="actions"><button class="btn" type="submit" id="pubSend">Publicar no Diário</button><button class="btn line" type="button" id="pubCancelEdit" hidden>Cancelar edição</button><button class="btn line" type="button" id="pubPreview">Pré-visualizar</button><button class="btn line" type="button" id="pubFromAta">Usar a ata do gerador</button></div>
+            <p class="draftnote" id="pubDraftNote"></p>
+            <pre class="paper pubprev" id="pubPrev" hidden></pre>
           </form>
           <h3 style="margin-top:26px">Já publicados</h3>
+          <div class="pubbar"><input type="search" id="pubQ" placeholder="Buscar por número, título ou data" aria-label="Buscar nos publicados"><select id="pubTp" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select></div>
           <div id="pubList"><p class="hint">Carregando...</p></div>
+        </div>
+        <div class="box span2" id="ocrBox">
+          <h3>Transcrever documento (foto ou PDF para texto)</h3>
+          <p class="hint">Escolha fotos ou PDF do documento. O site lê o texto no seu aparelho, sem enviar o arquivo a ninguém, e você corrige o que precisar. A primeira leitura baixa o leitor (cerca de 10 MB) e pode demorar um pouco. Fotos retas, bem iluminadas e sem sombra dão o melhor resultado.</p>
+          <div class="field"><label for="ocrFile">Fotos ou PDF (até 12 páginas)</label><input type="file" id="ocrFile" accept="application/pdf,image/jpeg,image/png,image/webp" multiple></div>
+          <label class="check"><input type="checkbox" id="ocrJoin" checked><span>Juntar as linhas de um mesmo parágrafo</span></label>
+          <div class="actions" style="margin:12px 0"><button class="btn" type="button" id="ocrGo">Transcrever</button><button class="btn line" type="button" id="ocrStop" hidden>Cancelar</button></div>
+          <progress class="ocr-prog" id="ocrProg" max="100" value="0" hidden></progress>
+          <p class="hint" id="ocrMsg" role="status"></p>
+          <div class="field"><label for="ocrOut">Texto transcrito (você pode editar)</label><textarea id="ocrOut" maxlength="30000" placeholder="O texto aparece aqui."></textarea></div>
+          <div class="actions"><button class="btn" type="button" id="ocrUse">Usar no documento acima</button><button class="btn line" type="button" id="ocrCopy">Copiar</button><button class="btn line" type="button" id="ocrTxt">Baixar .txt</button><button class="btn line" type="button" id="ocrClear">Limpar</button></div>
         </div>
         <div class="box">
           <h3>Gerador de ata</h3>
@@ -1066,6 +1100,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
               <div class="field"><label for="rspAss">Assunto</label><select id="rspAss"><option selected>Estrutura da escola</option><option>Merenda</option><option>Aulas e professores</option><option>Eventos e atividades</option><option>Convivência entre colegas</option><option>Proposta para a presidência</option><option>Outro assunto</option></select></div>
             </div>
             <div class="field"><label for="rspRes">Resumo da manifestação</label><textarea id="rspRes">Estudantes pedem mais bebedouros no pátio.</textarea></div>
+            <div class="field"><label for="rspMod">Modelo de resposta</label><select id="rspMod"><option value="">Escolher um modelo para começar…</option></select><span class="hint">Preenche a resposta com um texto-base. Ajuste antes de salvar.</span></div>
             <div class="field"><label for="rspTxt">Resposta</label><textarea id="rspTxt">O pedido foi levado à direção da escola, que vai avaliar a instalação. O andamento será informado neste Diário.</textarea></div>
             <label class="check"><input type="checkbox" id="rspPub"><span>Publicar esta resposta no Diário, na categoria "Resposta da Ouvidoria". Vale o resumo acima, sem nome nem dado pessoal.</span></label>
             <div class="err" id="rspErr" role="alert" hidden></div>
@@ -1081,6 +1116,8 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
           <div class="box">
             <h3>Caixa de entrada</h3>
             <p class="hint" id="inHint">Toque numa manifestação para ler e responder.</p>
+            <div class="ouvbar"><input type="search" id="inQ" placeholder="Buscar por código, assunto ou texto" aria-label="Buscar manifestações"><select id="inSt" aria-label="Situação"><option value="">Todas</option><option value="nova">Sem resposta</option><option value="atraso">Atrasadas (7+ dias)</option><option value="resp">Respondidas</option></select><select id="inTp" aria-label="Tipo"><option value="">Todos os tipos</option></select><select id="inOr" aria-label="Ordem"><option value="novo">Mais recentes</option><option value="antigo">Mais antigas</option></select></div>
+            <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:6px"><span class="hint" id="inCount"></span><button class="btn line" type="button" id="inCsv">Exportar lista (CSV)</button></div>
             <div id="inbox"></div>
             <pre class="paper" id="inView" hidden></pre>
           </div>
@@ -2245,9 +2282,21 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
   /* secretaria: publicar documentos */
   var TIPO_MAP = { 'Edital de convocação': 'Edital' };
   function showMsg(id, text, bad) { var n = $(id); n.textContent = text; n.hidden = !text; }
-  function renderPub(list) {
+  var PUB_ALL = [];
+  function renderPub(list) { PUB_ALL = list || []; drawPub(); sugNum(); }
+  function drawPub() {
     var box = $('pubList'); box.textContent = '';
-    if (!list.length) { box.appendChild(el('p', 'hint', 'Nenhum documento publicado ainda.')); return; }
+    var sel = $('pubTp'), sv = sel.value, tipos = {};
+    PUB_ALL.forEach(function (a) { if (a.tipo) tipos[a.tipo] = 1; });
+    var ks = Object.keys(tipos).sort();
+    if (sel.options.length - 1 !== ks.length) { sel.textContent = ''; var o0 = el('option', null, 'Todos os tipos'); o0.value = ''; sel.appendChild(o0); ks.forEach(function (k) { var op = el('option', null, k); op.value = k; sel.appendChild(op); }); sel.value = sv; }
+    var q = semAcento($('pubQ').value), tv = sel.value;
+    var list = PUB_ALL.filter(function (a) {
+      if (tv && a.tipo !== tv) return false;
+      return !q || semAcento([a.tipo, a.numero, a.titulo, a.data, fmtBR(a.data), a.edicao].join(' ')).indexOf(q) > -1;
+    });
+    if (!PUB_ALL.length) { box.appendChild(el('p', 'hint', 'Nenhum documento publicado ainda.')); return; }
+    if (!list.length) { box.appendChild(el('p', 'hint', 'Nenhum documento com esses filtros.')); return; }
     list.forEach(function (a) {
       var it = el('div', 'pubitem');
       var left = el('div'); left.appendChild(el('strong', null, a.tipo + ' ' + a.numero));
@@ -2271,10 +2320,52 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
       act.appendChild(b); it.appendChild(act); box.appendChild(it);
     });
   }
+  $('pubQ').addEventListener('input', drawPub); $('pubTp').addEventListener('change', drawPub);
+  /* sugestão do próximo número */
+  function sugNum() {
+    var box = $('pubNumSug'); if (!box) return; box.textContent = '';
+    if (editId) return;
+    var tipo = $('pubTipo').value, ano = ($('pubData').value || todayIso).slice(0, 4), maior = 0;
+    PUB_ALL.forEach(function (a) { var m = /^(\d+)\s*\/\s*(\d{4})$/.exec(String(a.numero).trim()); if (m && a.tipo === tipo && m[2] === ano) maior = Math.max(maior, +m[1]); });
+    if (!maior) return;
+    var sug = ('0000' + (maior + 1)).slice(-4) + '/' + ano;
+    box.appendChild(document.createTextNode('Último ' + tipo.toLowerCase() + ': ' + ('0000' + maior).slice(-4) + '/' + ano + '. Próximo: '));
+    var b = el('button', null, sug); b.type = 'button'; b.addEventListener('click', function () { $('pubNum').value = sug; saveDraft(); $('pubNum').focus(); });
+    box.appendChild(b);
+  }
+  /* rascunho automático neste aparelho */
+  var DRAFT_IDS = ['pubTipo', 'pubNum', 'pubData', 'pubEd', 'pubTitulo', 'pubTexto', 'pubLink'];
+  function saveDraft() {
+    if (editId) return;
+    try {
+      var d = {}, vazio = true; DRAFT_IDS.forEach(function (id) { d[id] = $(id).value; if (['pubNum', 'pubTitulo', 'pubTexto', 'pubLink'].indexOf(id) > -1 && d[id]) vazio = false; });
+      if (vazio) localStorage.removeItem('rep_pub_draft'); else { localStorage.setItem('rep_pub_draft', JSON.stringify(d)); $('pubDraftNote').textContent = 'Rascunho salvo neste aparelho.'; }
+    } catch (e) {}
+  }
+  function clearDraft() { try { localStorage.removeItem('rep_pub_draft'); } catch (e) {} $('pubDraftNote').textContent = ''; }
+  function restoreDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem('rep_pub_draft') || 'null');
+      if (!d || $('pubNum').value || $('pubTitulo').value || $('pubTexto').value) return;
+      DRAFT_IDS.forEach(function (id) { if (d[id] != null && id !== 'pubEd' && id !== 'pubData') $(id).value = d[id]; });
+      if (d.pubData) $('pubData').value = d.pubData;
+      $('pubDraftNote').textContent = 'Rascunho anterior recuperado.';
+    } catch (e) {}
+  }
+  DRAFT_IDS.forEach(function (id) { $(id).addEventListener('input', saveDraft); $(id).addEventListener('change', saveDraft); });
+  $('pubTipo').addEventListener('change', sugNum); $('pubData').addEventListener('change', sugNum);
+  $('pubPreview').addEventListener('click', function () {
+    var p = $('pubPrev');
+    if (!p.hidden) { p.hidden = true; $('pubPreview').textContent = 'Pré-visualizar'; return; }
+    var n = $('pubNum').value.trim();
+    p.textContent = $('pubTipo').value.toUpperCase() + (n ? ' Nº ' + n : '') + '\n' + fmtLong($('pubData').value || todayIso) + ($('pubEd').value ? ' · Edição ' + $('pubEd').value : '') + '\n\n' + ($('pubTitulo').value || '(sem título)') + '\n\n' + ($('pubTexto').value || '(sem texto completo)') + ($('pubLink').value ? '\n\nLink: ' + $('pubLink').value : '') + ($('pubFile').files[0] ? '\n\nAnexo: ' + $('pubFile').files[0].name : '');
+    p.hidden = false; $('pubPreview').textContent = 'Fechar pré-visualização';
+  });
   async function loadPub() {
     if (!can('docs.add')) return;
     if (!$('pubData').value) $('pubData').value = todayIso;
     if (!$('pubEd').value && STATE.edicao && STATE.edicao.numero) $('pubEd').value = STATE.edicao.numero;
+    restoreDraft();
     var r = await call({ action: 'docs.list' });
     if (r && r.ok) renderPub(r.atos);
   }
@@ -2285,6 +2376,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     $('pubHead').textContent = 'Publicar no Diário Oficial';
     $('pubSend').textContent = 'Publicar no Diário';
     $('pubCancelEdit').hidden = true;
+    sugNum();
   }
   function startEdit(a) {
     resetEdit();
@@ -2302,6 +2394,164 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     resetEdit(); showMsg('pubOk', ''); $('pubErr').hidden = true;
     ['pubNum', 'pubTitulo', 'pubTexto', 'pubLink', 'pubFile'].forEach(function (id) { $(id).value = ''; });
   });
+
+  /* transcrição de documentos (OCR no navegador; tesseract.js e pdf.js carregados sob demanda) */
+  var OCR = { worker: null, cancel: false, busy: false };
+  var OCR_URL = Object.assign({
+    tess: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+    lang: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/por/4.0.0_best_int',
+    pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    pdfw: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+  }, window.REP_OCR || {});
+  function loadScript_(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = res; s.onerror = function () { rej(new Error('Não foi possível baixar o leitor (' + src.split('/')[2] + '). Verifique a internet ou se a rede da escola bloqueia o endereço.')); };
+      document.head.appendChild(s);
+    });
+  }
+  async function ocrWorker_(progress) {
+    if (OCR.worker) return OCR.worker;
+    if (!window.Tesseract) await loadScript_(OCR_URL.tess);
+    var logger = function (m) { if (m && m.status === 'recognizing text') OCR.onFrac && OCR.onFrac(m.progress || 0); else if (m && m.status) progress('Preparando o leitor… ' + (m.progress ? Math.round(m.progress * 100) + '%' : '')); };
+    try { OCR.worker = await Tesseract.createWorker('por', 1, { langPath: OCR_URL.lang, logger: logger }); }
+    catch (e) { OCR.worker = await Tesseract.createWorker('por', 1, { logger: logger }); }
+    return OCR.worker;
+  }
+  function prepCanvas_(src, w, h) {
+    var k = Math.min(1, 2600 / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0, c.width, c.height);
+    try {
+      var im = x.getImageData(0, 0, c.width, c.height), d = im.data, hist = new Uint32Array(256), i, g;
+      for (i = 0; i < d.length; i += 4) { g = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = d[i + 1] = d[i + 2] = g; hist[g]++; }
+      var tot = c.width * c.height, acc = 0, lo = 0, hi = 255;
+      for (i = 0; i < 256; i++) { acc += hist[i]; if (acc > tot * 0.02) { lo = i; break; } }
+      acc = 0; for (i = 255; i >= 0; i--) { acc += hist[i]; if (acc > tot * 0.02) { hi = i; break; } }
+      if (hi - lo > 30) { var f = 255 / (hi - lo); for (i = 0; i < d.length; i += 4) { g = (d[i] - lo) * f; d[i] = d[i + 1] = d[i + 2] = g < 0 ? 0 : g > 255 ? 255 : g; } }
+      x.putImageData(im, 0, 0);
+    } catch (e) {}
+    return c;
+  }
+  function imgCanvas_(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () { var c = prepCanvas_(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); res(c); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Não consegui abrir a imagem ' + file.name + '.')); };
+      img.src = url;
+    });
+  }
+  function ocrLimpa_(t, juntar) {
+    t = String(t || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/([a-zà-ú])-\n([a-zà-ú])/g, '$1$2');
+    if (juntar) {
+      var ls = t.split('\n'), out = [];
+      ls.forEach(function (l) {
+        var prev = out.length ? out[out.length - 1] : null, cur = l.trim();
+        if (prev !== null && prev.trim() && cur && prev.trim().length > 40 && !/[.:;!?]$/.test(prev.trim()) && !/^(art\.|§|[ivx]+\s*[-–.)]|\d+[.)]|[a-z]\)|[-•*])/i.test(cur)) out[out.length - 1] = prev.replace(/\s+$/, '') + ' ' + cur;
+        else out.push(l);
+      });
+      t = out.join('\n');
+    }
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  /* files: lista de File. Devolve o texto. onMsg(texto) e onProg(0-100) atualizam a tela. */
+  async function ocrRun_(files, juntar, onMsg, onProg) {
+    OCR.cancel = false;
+    var units = [], pdfs = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (f.type === 'application/pdf') {
+        if (!window.pdfjsLib) { onMsg('Preparando o leitor de PDF…'); await loadScript_(OCR_URL.pdf); window.pdfjsLib.GlobalWorkerOptions.workerSrc = OCR_URL.pdfw; }
+        var doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+        var n = Math.min(doc.numPages, 12);
+        if (doc.numPages > 12) onMsg('O PDF tem ' + doc.numPages + ' páginas; vou ler só as 12 primeiras.');
+        for (var p = 1; p <= n; p++) units.push({ pdf: doc, page: p, nome: f.name });
+      } else if (/^image\//.test(f.type)) units.push({ img: f, nome: f.name });
+      else throw new Error('Formato não aceito: ' + f.name + '. Use PDF, JPG, PNG ou WEBP.');
+    }
+    if (!units.length) throw new Error('Escolha ao menos um arquivo.');
+    var partes = [], worker = null;
+    for (var u = 0; u < units.length; u++) {
+      if (OCR.cancel) throw new Error('cancelado');
+      var un = units[u], rotulo = 'Página ' + (u + 1) + ' de ' + units.length;
+      var base = u * 100 / units.length, passo = 100 / units.length;
+      OCR.onFrac = function (fr) { onProg(base + fr * passo); };
+      var texto = '';
+      if (un.pdf) {
+        onMsg(rotulo + ': abrindo…');
+        var page = await un.pdf.getPage(un.page);
+        try { var tc = await page.getTextContent(); texto = tc.items.map(function (it) { return it.str + (it.hasEOL ? '\n' : ' '); }).join('').trim(); } catch (e) { texto = ''; }
+        if (texto.replace(/\s/g, '').length < 40) {
+          var vp = page.getViewport({ scale: 2.2 }), cv = document.createElement('canvas');
+          cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+          await page.render({ canvasContext: cv.getContext('2d'), viewport: vp, background: '#fff' }).promise;
+          var pc = prepCanvas_(cv, cv.width, cv.height);
+          onMsg(rotulo + ': lendo o texto da imagem…'); worker = await ocrWorker_(onMsg);
+          texto = (await worker.recognize(pc)).data.text;
+        } else onMsg(rotulo + ': texto do PDF aproveitado.');
+      } else {
+        onMsg(rotulo + ': preparando a imagem…');
+        var c = await imgCanvas_(un.img);
+        onMsg(rotulo + ': lendo o texto da imagem…'); worker = await ocrWorker_(onMsg);
+        texto = (await worker.recognize(c)).data.text;
+      }
+      partes.push(texto);
+      onProg((u + 1) * 100 / units.length);
+    }
+    return ocrLimpa_(partes.join('\n\n'), juntar);
+  }
+  function ocrUi_(btn, stopBtn, prog, msg) {
+    return {
+      start: function () { OCR.busy = true; btn.disabled = true; if (stopBtn) stopBtn.hidden = false; prog.hidden = false; prog.value = 0; msg.textContent = 'Começando…'; },
+      end: function () { OCR.busy = false; btn.disabled = false; if (stopBtn) stopBtn.hidden = true; setTimeout(function () { prog.hidden = true; }, 1500); },
+      msg: function (t) { msg.textContent = t; }, prog: function (v) { prog.value = Math.round(v); }
+    };
+  }
+  async function ocrExec_(files, btn, stopBtn, prog, msg) {
+    if (OCR.busy) return null;
+    var ui = ocrUi_(btn, stopBtn, prog, msg); ui.start();
+    try {
+      var t = await ocrRun_(files, $('ocrJoin').checked, ui.msg, ui.prog);
+      ui.prog(100);
+      if (!t) { ui.msg('Não encontrei texto legível. Tente uma foto mais reta, com mais luz e sem sombra.'); return ''; }
+      ui.msg('Pronto: ' + t.length + ' caracteres. Confira e corrija o que precisar antes de publicar.');
+      return t;
+    } catch (e) { ui.msg(e.message === 'cancelado' ? 'Transcrição cancelada.' : 'Não deu certo: ' + e.message); return null; }
+    finally { ui.end(); }
+  }
+  $('ocrGo').addEventListener('click', async function () {
+    var fs = Array.prototype.slice.call($('ocrFile').files);
+    if (!fs.length) { $('ocrMsg').textContent = 'Escolha primeiro uma foto ou PDF.'; return; }
+    var t = await ocrExec_(fs, $('ocrGo'), $('ocrStop'), $('ocrProg'), $('ocrMsg'));
+    if (t) $('ocrOut').value = t;
+  });
+  $('ocrStop').addEventListener('click', function () { OCR.cancel = true; $('ocrMsg').textContent = 'Cancelando…'; });
+  $('pubOcr').addEventListener('click', async function () {
+    var f = $('pubFile').files[0]; if (!f) return;
+    $('ocrMsg').textContent = ''; 
+    var info = $('pubOcrInfo'), fake = { textContent: '' }, prog = $('ocrProg');
+    var msg = { set textContent(v) { info.textContent = v; $('ocrMsg').textContent = v; }, get textContent() { return info.textContent; } };
+    var t = await ocrExec_([f], $('pubOcr'), null, prog, msg);
+    if (t) {
+      $('ocrOut').value = t;
+      if (!$('pubTexto').value.trim()) { $('pubTexto').value = t; saveDraft(); info.textContent = 'Texto preenchido abaixo. Confira antes de publicar.'; }
+      else info.textContent = 'O "Texto completo" já tinha conteúdo. O resultado está na caixa "Transcrever documento"; use "Usar no documento acima" para substituir.';
+    }
+  });
+  var ocrArmed = false;
+  $('ocrUse').addEventListener('click', function () {
+    var t = $('ocrOut').value.trim(); if (!t) { $('ocrMsg').textContent = 'Não há texto para usar.'; return; }
+    var b = $('ocrUse');
+    function aplicar() { $('pubTexto').value = t; saveDraft(); $('ocrMsg').textContent = 'Texto colocado no documento. Complete o tipo, o número e o título.'; selectTab('tabS'); $('pubBox').scrollIntoView({ block: 'start' }); }
+    if ($('pubTexto').value.trim() && $('pubTexto').value.trim() !== t && !ocrArmed) {
+      ocrArmed = true; b.textContent = 'Confirmar: substituir o texto atual';
+      setTimeout(function () { ocrArmed = false; b.textContent = 'Usar no documento acima'; }, 4000); return;
+    }
+    ocrArmed = false; b.textContent = 'Usar no documento acima'; aplicar();
+  });
+  $('ocrCopy').addEventListener('click', function () { var t = $('ocrOut').value; if (t) copyText(t, $('ocrOut'), $('ocrCopy')); });
+  $('ocrTxt').addEventListener('click', function () { var t = $('ocrOut').value; if (t) baixar_('transcricao-' + todayIso + '.txt', t, 'text/plain;charset=utf-8'); });
+  $('ocrClear').addEventListener('click', function () { $('ocrOut').value = ''; $('ocrFile').value = ''; $('ocrMsg').textContent = ''; });
 
   /* presidência: monitoramento do vencimento do domínio */
   var DOM = { nome: 'repgremio.com.br', expira: '2027-11-04', avisar: '' };
@@ -2360,7 +2610,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     });
   }
   $('pubFile').addEventListener('change', function () {
-    var f = $('pubFile').files[0];
+    var f = $('pubFile').files[0]; $('pubOcr').disabled = !f;
     $('pubFileInfo').textContent = f ? f.name + ' · ' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB' + (f.size > 6 * 1024 * 1024 ? ' (acima do limite de 6 MB)' : '') : 'Escaneie o papel com o celular ou com o scanner da escola e anexe aqui. O arquivo fica público junto com o documento.';
   });
   $('pubForm').addEventListener('submit', async function (e) {
@@ -2370,6 +2620,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     if (!d.numero.trim()) { $('pubErr').textContent = 'Informe o número do documento.'; $('pubErr').hidden = false; return; }
     if (!d.data) { $('pubErr').textContent = 'Informe a data.'; $('pubErr').hidden = false; return; }
     if (d.titulo.trim().length < 3) { $('pubErr').textContent = 'Informe o título ou a ementa.'; $('pubErr').hidden = false; return; }
+    if (!editId && PUB_ALL.some(function (a) { return a.tipo === d.tipo && String(a.numero).trim().toLowerCase() === d.numero.trim().toLowerCase(); })) { $('pubErr').textContent = 'Já existe ' + d.tipo + ' ' + d.numero.trim() + ' publicado. Confira o número (use o botão de sugestão).'; $('pubErr').hidden = false; return; }
     if (editId) d.id = editId;
     var f = $('pubFile').files[0];
     if (f) {
@@ -2389,6 +2640,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
       resetEdit();
       showMsg('pubOk', editou ? 'Alterações salvas: o Diário já mostra a versão corrigida.' : d.tipo + ' ' + d.numero + ' publicado no Diário.');
       ['pubNum', 'pubTitulo', 'pubTexto', 'pubLink', 'pubFile'].forEach(function (id) { $(id).value = ''; });
+      clearDraft(); $('pubPrev').hidden = true; $('pubPreview').textContent = 'Pré-visualizar'; $('pubOcr').disabled = true; sugNum();
     } else { $('pubErr').textContent = (r && r.erro) || (editId ? 'Não foi possível salvar.' : 'Não foi possível publicar.'); $('pubErr').hidden = false; }
   });
   function fillPub(tipo, num, data, titulo, texto) {
@@ -2409,8 +2661,24 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     fillPub(TIPO_MAP[$('atoTipo').value] || $('atoTipo').value, num ? num + '/' + d.slice(0, 4) : '', d, $('atoEmenta').value, $('atoOut').textContent);
   });
 
+  function baixar_(nome, texto, tipo) {
+    var url = URL.createObjectURL(new Blob([texto], { type: tipo })), a = document.createElement('a');
+    a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
   /* ouvidoria: caixa de entrada e respostas */
   var inboxItems = [], picked = '';
+  function diasDesde_(iso) { if (!iso) return 0; var t = new Date(iso); if (isNaN(t)) return 0; return Math.floor((Date.now() - t.getTime()) / 864e5); }
+  function atrasada_(o) { return o.status !== 'respondida' && diasDesde_(o.recebidoEm) >= 7; }
+  var RSP_MODELOS = [
+    ['Recebemos e vamos analisar', 'Agradecemos o contato. A manifestação foi recebida pela Ouvidoria e será analisada pela diretoria responsável. Informaremos o andamento neste Diário.'],
+    ['Levado à direção da escola', 'O pedido foi levado à direção da escola, que vai avaliar o que é possível fazer. O andamento será informado neste Diário.'],
+    ['Elogio agradecido', 'Muito obrigado pelo elogio. Ele foi repassado às pessoas envolvidas e nos incentiva a continuar trabalhando pelos estudantes.'],
+    ['Sugestão acolhida', 'Sua sugestão foi acolhida e será discutida na próxima reunião do grêmio. Se for aprovada, a decisão será publicada neste Diário.'],
+    ['Pedimos mais informações', 'Para poder ajudar, precisamos de mais detalhes (quando e onde aconteceu). Envie uma nova mensagem pela Ouvidoria citando este código.'],
+    ['Caso grave: procure a direção', 'Esse assunto é sério e precisa de atenção imediata. Procure a direção da escola ou um adulto de confiança. Em caso de violência ou abuso, o Disque 100 atende 24 horas, de graça. A Ouvidoria também acompanha o caso.'],
+    ['Já resolvido', 'O problema apontado já foi resolvido. Obrigado por avisar e continue contando com a Ouvidoria.']
+  ];
   function renderDash() {
     var L = inboxItems || [], box = $('ouvDash'); if (!box) return;
     var total = L.length, novas = L.filter(function (o) { return o.status !== 'respondida'; }).length, resp = total - novas;
@@ -2418,7 +2686,7 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
     L.forEach(function (o) { if (o.status === 'respondida' && o.recebidoEm && o.respondidoEm) { var d = (new Date(o.respondidoEm) - new Date(o.recebidoEm)) / 864e5; if (d >= 0) { dias.push(d); soma += d; } } });
     var tempo = dias.length ? (soma / dias.length) : null;
     var k = $('dKpis'); k.textContent = '';
-    [['Recebidas', total], ['Sem resposta', novas], ['Respondidas', resp], ['Taxa de resposta', total ? Math.round(resp * 100 / total) + '%' : '—'], ['Tempo médio', tempo === null ? '—' : (tempo < 1 ? 'menos de 1 dia' : tempo.toFixed(1).replace('.', ',') + ' dias')]].forEach(function (t) {
+    [['Recebidas', total], ['Sem resposta', novas], ['Respondidas', resp], ['Atrasadas (+7 dias)', L.filter(atrasada_).length], ['Taxa de resposta', total ? Math.round(resp * 100 / total) + '%' : '—'], ['Tempo médio', tempo === null ? '—' : (tempo < 1 ? 'menos de 1 dia' : tempo.toFixed(1).replace('.', ',') + ' dias')]].forEach(function (t) {
       var d = el('div', 'kpi'); var sg = el('strong', null, String(t[1])); d.appendChild(sg); if (typeof t[1] === 'number') countUp(sg, t[1]); else if (/%$/.test(t[1])) countUp(sg, parseInt(t[1], 10), '%'); d.appendChild(el('span', null, t[0])); k.appendChild(d);
     });
     function bars(id, campo) {
@@ -2444,17 +2712,46 @@ A ouvidoria apresentará as sugestões recebidas na próxima reunião.</textarea
   function renderInbox() {
     renderDash();
     var box = $('inbox'); box.textContent = '';
+    var tp = $('inTp'), tv = tp.value, tipos = {};
+    inboxItems.forEach(function (o) { if (o.tipo) tipos[o.tipo] = 1; });
+    var ks = Object.keys(tipos).sort();
+    if (tp.options.length - 1 !== ks.length) { tp.textContent = ''; var o0 = el('option', null, 'Todos os tipos'); o0.value = ''; tp.appendChild(o0); ks.forEach(function (k) { var op = el('option', null, k); op.value = k; tp.appendChild(op); }); tp.value = tv; }
+    var q = semAcento($('inQ').value), st = $('inSt').value, tpv = tp.value, ord = $('inOr').value;
+    var lista = inboxItems.filter(function (o) {
+      if (st === 'nova' && o.status === 'respondida') return false;
+      if (st === 'resp' && o.status !== 'respondida') return false;
+      if (st === 'atraso' && !atrasada_(o)) return false;
+      if (tpv && o.tipo !== tpv) return false;
+      if (q && semAcento([o.codigo, o.tipo, o.assunto, o.mensagem, o.resposta].join(' ')).indexOf(q) < 0) return false;
+      return true;
+    });
+    if (ord === 'antigo') lista = lista.slice().reverse();
     $('inHint').textContent = inboxItems.length ? 'Toque numa manifestação para ler e responder.' : 'Nenhuma manifestação recebida ainda.';
-    inboxItems.forEach(function (o) {
+    $('inCount').textContent = inboxItems.length ? lista.length + ' de ' + inboxItems.length + ' manifestações' : '';
+    if (inboxItems.length && !lista.length) box.appendChild(el('p', 'hint', 'Nenhuma manifestação com esses filtros.'));
+    lista.forEach(function (o) {
       var b = el('button', 'inbtn'); b.type = 'button'; b.setAttribute('aria-pressed', o.codigo === picked ? 'true' : 'false');
       var left = el('span'); left.appendChild(el('strong', null, o.codigo));
-      left.appendChild(el('span', 'm', ' · ' + o.tipo + ' · ' + o.assunto + ' · ' + fmtBR((o.recebidoEm || '').slice(0, 10))));
+      var dias = diasDesde_(o.recebidoEm);
+      left.appendChild(el('span', 'm', ' · ' + o.tipo + ' · ' + o.assunto + ' · ' + fmtBR((o.recebidoEm || '').slice(0, 10)) + (o.status !== 'respondida' && dias > 0 ? ' · há ' + dias + ' dia' + (dias === 1 ? '' : 's') : '')));
       b.appendChild(left);
-      b.appendChild(el('span', 'badge' + (o.status === 'respondida' ? ' ok' : ''), o.status === 'respondida' ? 'Respondida' : 'Nova'));
+      b.appendChild(el('span', 'badge' + (o.status === 'respondida' ? ' ok' : atrasada_(o) ? ' late' : ''), o.status === 'respondida' ? 'Respondida' : atrasada_(o) ? 'Atrasada' : 'Nova'));
       b.addEventListener('click', function () { pick(o); });
       box.appendChild(b);
     });
   }
+  ['inQ', 'inSt', 'inTp', 'inOr'].forEach(function (id) { $(id).addEventListener('input', renderInbox); $(id).addEventListener('change', renderInbox); });
+  RSP_MODELOS.forEach(function (m, i) { var op = el('option', null, m[0]); op.value = String(i); $('rspMod').appendChild(op); });
+  $('rspMod').addEventListener('change', function () {
+    var v = $('rspMod').value; if (v === '') return;
+    $('rspTxt').value = RSP_MODELOS[+v][1]; $('rspMod').value = ''; buildRsp();
+  });
+  $('inCsv').addEventListener('click', function () {
+    var cab = ['codigo', 'tipo', 'assunto', 'situacao', 'recebida_em', 'respondida_em', 'dias_sem_resposta'];
+    var linhas = [cab].concat(inboxItems.map(function (o) { return [o.codigo, o.tipo, o.assunto, o.status === 'respondida' ? 'respondida' : 'sem resposta', (o.recebidoEm || '').slice(0, 10), (o.respondidoEm || '').slice(0, 10), o.status === 'respondida' ? '' : diasDesde_(o.recebidoEm)]; }));
+    var csv = '\ufeff' + linhas.map(function (l) { return l.map(function (c) { c = String(c == null ? '' : c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
+    baixar_('ouvidoria-' + todayIso + '.csv', csv, 'text/csv;charset=utf-8');
+  });
   function pick(o) {
     picked = o.codigo; renderInbox();
     var v = $('inView'); v.hidden = false;
